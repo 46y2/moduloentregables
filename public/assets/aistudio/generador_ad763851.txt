@@ -1,0 +1,3169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outside Co. — Generador Universal de Entregables (SaaS CRM)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            outside: {
+              ink: '#201C2D',
+              lavender: '#BFB2EA',
+              lime: '#E4F497',
+              canvas: '#FAF9F5',
+              stone: '#F0EFEB',
+              alabaster: '#EFEDF2',
+              border: '#D8D4DE',
+              muted: '#5A546E'
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            sans: ['"Inter"', '"Plus Jakarta Sans"', 'sans-serif']
+          },
+          boxShadow: {
+            editorial: '0 1px 2px rgba(32, 28, 45, 0.04), 0 8px 24px -8px rgba(32, 28, 45, 0.06)',
+            drawer: '-12px 0 40px -12px rgba(32, 28, 45, 0.22)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF9F5;
+      color: #201C2D;
+    }
+
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF9F5;
+      color: #201C2D;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .outside-grid-bg {
+      background-image:
+        radial-gradient(circle at 88% 18%, rgba(191, 178, 234, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(228, 244, 151, 0.14) 0%, transparent 42%);
+    }
+
+    .code-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .code-scroll::-webkit-scrollbar-track {
+      background: #171421;
+    }
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: #3B3552;
+      border-radius: 6px;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 14mm 16mm 14mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #201C2D !important;
+        font-size: 10pt;
+      }
+
+      .no-print,
+      #builder-drawer,
+      #builder-backdrop,
+      #top-crm-bar {
+        display: none !important;
+      }
+
+      .print-only-header {
+        display: flex !important;
+      }
+
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .print-break-inside-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .hero-card {
+        background: #201C2D !important;
+        color: #FAF9F5 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .badge-print {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-outside-canvas text-outside-ink selection:bg-outside-lavender/50 selection:text-outside-ink">
+
+  <!-- Print Header -->
+  <div class="print-only-header hidden items-center justify-between border-b border-outside-border pb-3 mb-5">
+    <div class="flex items-center gap-3">
+      <svg class="w-8 h-8 text-outside-ink shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="11" y="11" width="34" height="34" rx="8" stroke="currentColor" stroke-width="1.6" transform="rotate(-8 28 28)"/>
+        <rect x="17" y="13" width="34" height="34" rx="8" stroke="currentColor" stroke-width="1.4" transform="rotate(11 34 30)"/>
+        <rect x="13" y="15" width="34" height="34" rx="8" stroke="currentColor" stroke-width="2.2" transform="rotate(-2 30 32)"/>
+      </svg>
+      <div>
+        <div class="font-display font-extrabold text-sm tracking-tight">OUTSIDE CO.</div>
+        <div class="text-[11px] text-outside-muted">Non-linear thinkers · Framework V2.2</div>
+      </div>
+    </div>
+    <div id="print-meta-right" class="text-right text-xs text-outside-muted"></div>
+  </div>
+
+  <!-- Top SaaS CRM Control Bar -->
+  <header id="top-crm-bar" class="sticky top-0 z-30 bg-outside-canvas/95 backdrop-blur-md border-b border-outside-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <svg class="w-9 h-9 text-outside-ink shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblema Outside Co.">
+          <rect x="11" y="11" width="34" height="34" rx="8" stroke="currentColor" stroke-width="1.5" opacity="0.55" transform="rotate(-10 28 28)"/>
+          <rect x="17" y="13" width="34" height="34" rx="8" stroke="currentColor" stroke-width="1.5" opacity="0.75" transform="rotate(12 34 30)"/>
+          <rect x="13" y="15" width="34" height="34" rx="8" stroke="currentColor" stroke-width="2.2" transform="rotate(-2 30 32)"/>
+        </svg>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-outside-ink">OUTSIDE CO.</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-outside-lime text-outside-ink border border-outside-ink/15">
+              SaaS CRM Doc Engine
+            </span>
+          </div>
+          <p class="text-[11px] text-outside-muted truncate">Generador Universal · Etapas 1–5 &amp; 13 Entregables Estándar</p>
+        </div>
+      </div>
+
+      <!-- Stage & Deliverable Selectors -->
+      <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
+        <div class="flex items-center gap-1.5 bg-outside-stone border border-outside-border rounded-xl px-2.5 py-1.5">
+          <label for="stage-select" class="text-[11px] font-bold uppercase tracking-wider text-outside-muted">Etapa</label>
+          <select id="stage-select" class="bg-transparent text-xs font-semibold text-outside-ink focus:outline-none cursor-pointer pr-1"></select>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-outside-alabaster border border-outside-border rounded-xl px-2.5 py-1.5">
+          <label for="deliverable-select" class="text-[11px] font-bold uppercase tracking-wider text-outside-muted">Entregable</label>
+          <select id="deliverable-select" class="bg-transparent text-xs font-bold text-outside-ink focus:outline-none cursor-pointer pr-1 max-w-[230px] sm:max-w-[270px]"></select>
+        </div>
+
+        <button
+          id="open-builder-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-outside-ink text-outside-canvas hover:bg-outside-ink/90 transition cursor-pointer shadow-xs"
+        >
+          <svg class="w-4 h-4 text-outside-lime" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+          </svg>
+          <span>Alimentar / Editar JSON</span>
+        </button>
+
+        <button
+          id="print-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white text-outside-ink hover:bg-outside-lavender/30 border border-outside-border transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          <span class="hidden md:inline">Exportar PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-outside-ink text-outside-canvas border border-outside-lavender/40 px-4 py-3 shadow-xl text-xs items-center gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-outside-lime shrink-0"></span>
+    <span id="toast-text" class="leading-snug"></span>
+  </div>
+
+  <!-- Main Document Canvas -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
+    <!-- Rendered Document Root -->
+    <div id="document-root" class="space-y-10"></div>
+
+    <!-- Quality Gate & Red Flags Audit Footer Card -->
+    <section id="quality-gate-section" class="print-break-inside-avoid rounded-3xl bg-outside-stone border border-outside-border p-6 sm:p-8 space-y-5"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-outside-border bg-outside-stone mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <svg class="w-8 h-8 text-outside-ink shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="11" y="11" width="34" height="34" rx="8" stroke="currentColor" stroke-width="1.5" opacity="0.55" transform="rotate(-10 28 28)"/>
+          <rect x="17" y="13" width="34" height="34" rx="8" stroke="currentColor" stroke-width="1.5" opacity="0.75" transform="rotate(12 34 30)"/>
+          <rect x="13" y="15" width="34" height="34" rx="8" stroke="currentColor" stroke-width="2.2" transform="rotate(-2 30 32)"/>
+        </svg>
+        <div>
+          <div class="font-display font-extrabold text-sm text-outside-ink">OUTSIDE CO.</div>
+          <div class="text-xs text-outside-muted">Non-linear thinkers · Framework V2.2</div>
+        </div>
+      </div>
+      <p class="text-xs text-outside-muted sm:text-right">
+        Simpleza · Elegancia · Claridad · Propósito — La sofisticación aumenta hacia adentro; la simplicidad hacia afuera.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Slide-over Drawer: Context Feeder + AI Prompt Builder + Live JSON Editor -->
+  <div id="builder-backdrop" class="fixed inset-0 z-40 bg-outside-ink/60 backdrop-blur-[2px] hidden"></div>
+
+  <aside
+    id="builder-drawer"
+    aria-label="Alimentador de Contexto y Editor JSON"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-3xl bg-outside-ink text-outside-canvas shadow-drawer border-l border-white/10 translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-outside-lime"></span>
+          <h2 class="font-display font-bold text-base sm:text-lg text-white">Alimentar Sistema &amp; Editor JSON</h2>
+        </div>
+        <p class="text-xs text-outside-lavender/80 mt-0.5">
+          Configura contexto del cliente/entorno, genera el Prompt estructurado para tu motor IA o pega/edita el JSON del entregable.
+        </p>
+      </div>
+      <button id="close-builder-btn" type="button" class="p-2 rounded-xl bg-white/10 text-white/80 hover:text-white hover:bg-white/15 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Tabs -->
+    <div class="px-5 py-2.5 bg-[#171421] border-b border-white/10 flex flex-wrap items-center gap-2 text-xs">
+      <button type="button" data-tab="context" class="drawer-tab-btn px-3 py-1.5 rounded-lg font-bold bg-outside-lime text-outside-ink cursor-pointer">
+        1. Contexto Cliente &amp; Prompt IA
+      </button>
+      <button type="button" data-tab="json" class="drawer-tab-btn px-3 py-1.5 rounded-lg font-semibold bg-white/10 text-white hover:bg-white/15 cursor-pointer">
+        2. JSON del Entregable (En Vivo)
+      </button>
+      <button type="button" data-tab="spec" class="drawer-tab-btn px-3 py-1.5 rounded-lg font-semibold bg-white/10 text-outside-lavender hover:bg-white/15 cursor-pointer">
+        3. Ficha Metodológica Estándar
+      </button>
+    </div>
+
+    <!-- Tab 1: Client & Environment Context Input -->
+    <div id="tab-panel-context" class="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-sm text-outside-lime">Datos de Entrada del Proyecto (CRM Payload)</h3>
+          <div class="flex items-center gap-1.5">
+            <span class="text-white/50">Preset rápido:</span>
+            <button type="button" data-preset="metromuv" class="preset-btn px-2.5 py-1 rounded-md bg-outside-lavender/20 text-outside-lavender hover:bg-outside-lavender/30 font-semibold cursor-pointer">
+              MetroMUV
+            </button>
+            <button type="button" data-preset="cduc" class="preset-btn px-2.5 py-1 rounded-md bg-white/10 text-white hover:bg-white/20 font-semibold cursor-pointer">
+              CDUC
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-white/75 font-semibold mb-1">Cliente / Organización</label>
+            <input id="ctx-client" type="text" class="w-full rounded-xl bg-[#15121D] border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-outside-lavender" />
+          </div>
+          <div>
+            <label class="block text-white/75 font-semibold mb-1">Industria / Entorno Competitivo</label>
+            <input id="ctx-industry" type="text" class="w-full rounded-xl bg-[#15121D] border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-outside-lavender" />
+          </div>
+          <div>
+            <label class="block text-white/75 font-semibold mb-1">Horizonte / Alcance</label>
+            <input id="ctx-horizon" type="text" class="w-full rounded-xl bg-[#15121D] border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-outside-lavender" />
+          </div>
+          <div>
+            <label class="block text-white/75 font-semibold mb-1">Mandante / Patrocinador</label>
+            <input id="ctx-sponsor" type="text" class="w-full rounded-xl bg-[#15121D] border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-outside-lavender" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-white/75 font-semibold mb-1">Solicitud / Desafío y Contexto de Negocio</label>
+          <textarea id="ctx-challenge" rows="3" class="w-full rounded-xl bg-[#15121D] border border-white/15 px-3 py-2 text-white leading-relaxed focus:outline-none focus:border-outside-lavender"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-white/75 font-semibold mb-1">Activos, Datos, Competidores y Restricciones Conocidas</label>
+          <textarea id="ctx-environment" rows="3" class="w-full rounded-xl bg-[#15121D] border border-white/15 px-3 py-2 text-white leading-relaxed focus:outline-none focus:border-outside-lavender"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button id="sync-context-btn" type="button" class="px-3.5 py-2 rounded-xl bg-outside-lavender text-outside-ink font-bold hover:bg-outside-lime transition cursor-pointer">
+            Inyectar Contexto en Documento Actual
+          </button>
+          <button id="copy-ai-prompt-btn" type="button" class="px-3.5 py-2 rounded-xl bg-outside-lime text-outside-ink font-bold hover:bg-white transition cursor-pointer">
+            Copiar Prompt + Schema JSON para LLM
+          </button>
+        </div>
+      </div>
+
+      <!-- Generated LLM System+User Prompt Preview -->
+      <div class="rounded-2xl bg-[#15121D] border border-white/15 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-display font-bold text-xs text-outside-lavender">Payload de Prompt Listo para API / LLM de tu SaaS CRM</span>
+          <span id="prompt-target-badge" class="px-2 py-0.5 rounded bg-white/10 text-[11px] text-white/80"></span>
+        </div>
+        <pre id="ai-prompt-preview" class="code-scroll max-h-60 overflow-y-auto text-[11px] text-white/85 whitespace-pre-wrap font-mono leading-relaxed"></pre>
+      </div>
+    </div>
+
+    <!-- Tab 2: Live JSON Editor -->
+    <div id="tab-panel-json" class="hidden flex-1 flex flex-col p-5 min-h-0 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="text-white/70">Edita o pega la respuesta JSON generada para este entregable:</span>
+        <div class="flex items-center gap-1.5">
+          <button id="format-json-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/10 text-outside-lavender hover:bg-white/15 font-medium cursor-pointer">Formatear</button>
+          <button id="copy-json-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/10 text-white hover:bg-white/15 font-medium cursor-pointer">Copiar JSON</button>
+          <button id="download-json-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/10 text-outside-lime hover:bg-white/15 font-medium cursor-pointer">Descargar .json</button>
+        </div>
+      </div>
+
+      <div id="json-error-alert" class="hidden rounded-xl bg-rose-950/85 border border-rose-400/40 px-3.5 py-2 text-xs text-rose-200"></div>
+
+      <textarea
+        id="json-editor-box"
+        spellcheck="false"
+        class="code-scroll flex-1 w-full rounded-2xl bg-[#15121D] text-[#F4F2FA] font-mono text-xs leading-relaxed p-4 border border-white/15 focus:outline-none focus:border-outside-lavender resize-none"
+      ></textarea>
+    </div>
+
+    <!-- Tab 3: Standard Deliverable Specification -->
+    <div id="tab-panel-spec" class="hidden flex-1 overflow-y-auto p-5 space-y-4 text-xs">
+      <div id="spec-viewer-root" class="space-y-4"></div>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="px-5 py-3.5 border-t border-white/10 bg-[#171421] flex items-center justify-between gap-3">
+      <button id="reset-deliverable-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white hover:bg-white/15 cursor-pointer">
+        Restablecer Ejemplo
+      </button>
+      <button id="apply-json-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-outside-lime text-outside-ink hover:bg-outside-lavender transition cursor-pointer">
+        Renderizar Documento
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    /**
+     * OUTSIDE FRAMEWORK V2.2 — MASTER REGISTRY OF STAGES & 13 DELIVERABLES
+     */
+    const OUTSIDE_STAGES = [
+      {
+        id: "stage-1",
+        code: "Etapa 1",
+        name: "Comprensión del Mandato",
+        principles: ["Propósito", "El Valor Existe Antes que la Solución", "Los Clientes Compran Soluciones, No Frameworks"],
+        validationQuestion: "¿Entendemos claramente qué quiere lograr el cliente y cómo definirá éxito?"
+      },
+      {
+        id: "stage-2",
+        code: "Etapa 2",
+        name: "Descubrimiento de Valor",
+        principles: ["El Valor Existe Antes que la Solución", "El Valor No Siempre Está Completamente Visible", "Los Comportamientos Explican los Resultados"],
+        validationQuestion: "¿Entendemos suficientemente dónde existe el valor y qué factores influyen en él como para facilitar una decisión?"
+      },
+      {
+        id: "stage-3",
+        code: "Etapa 3",
+        name: "Priorización Estratégica",
+        principles: ["La Complejidad es Enemiga de la Decisión", "El Conocimiento Perfecto No Existe"],
+        validationQuestion: "¿Tenemos suficiente claridad para decidir qué oportunidad perseguir, cuál posponer y cuál descartar?"
+      },
+      {
+        id: "stage-4",
+        code: "Etapa 4",
+        name: "Diseño de Soluciones",
+        principles: ["Simpleza", "Elegancia", "Claridad", "Propósito", "El Valor Existe Antes que la Solución"],
+        validationQuestion: "¿La solución propuesta es suficientemente clara, ejecutable y medible como para ser validada en el mundo real?"
+      },
+      {
+        id: "stage-5",
+        code: "Etapa 5",
+        name: "Validación y Aprendizaje",
+        principles: ["El Conocimiento Perfecto No Existe", "Los Comportamientos Explican los Resultados", "Propósito"],
+        validationQuestion: "¿Tenemos suficiente evidencia para decidir si debemos escalar, ajustar, pausar o abandonar la solución?"
+      }
+    ];
+
+    const DELIVERABLE_CATALOG = {
+      /* ================= ETAPA 1 ================= */
+      "ficha-mandato": {
+        id: "ficha-mandato",
+        stageId: "stage-1",
+        code: "1.1",
+        title: "Ficha del Mandato",
+        version: "v1.0",
+        purpose: "Capturar, depurar y formalizar la intención real detrás de la solicitud inicial del cliente, estableciendo una definición compartida del resultado esperado, éxito, patrocinio y supuestos antes de iniciar descubrimiento.",
+        questionAnswered: "¿Qué quiere lograr realmente el cliente, por qué es importante ahora y cómo definirá si la iniciativa tuvo éxito?",
+        guidingPrinciple: "Nunca comenzar por la solución; siempre comenzar por el propósito y el valor. El Mandato es un dato de entrada, no necesariamente la definición correcta del problema.",
+        processSteps: [
+          "Escuchar la solicitud sin corregirla",
+          "Identificar el resultado esperado y la brecha real",
+          "Definir éxito medible y horizonte temporal",
+          "Identificar al mandante y mapa de patrocinio",
+          "Registrar supuestos implícitos",
+          "Detectar riesgos de alineación"
+        ],
+        redFlags: [
+          "El cliente no puede explicar qué resultado espera más allá de pedir una herramienta.",
+          "No existe una definición consensuada y medible de éxito.",
+          "El patrocinador o mandante con poder de decisión no está claro.",
+          "La conversación se limita a sistemas, CRM, apps o proveedores.",
+          "Existen múltiples objetivos contradictorios sin priorización."
+        ],
+        qualityCriteria: [
+          "Distingue con nitidez lo que el cliente pide (Mandato) de lo que necesita lograr (Resultado Esperado).",
+          "Cero sesgo tecnológico: mantiene el foco en propósito, valor y decisión.",
+          "Responde afirmativamente a la pregunta de validación de Etapa 1."
+        ],
+        outputNext: "Cierra Etapa 1 y habilita el inicio de Etapa 2: Value Discovery Report.",
+        defaultPayload: {
+          deliverableType: "ficha-mandato",
+          metadata: {
+            title: "Ficha del Mandato: Programa de Lealtad MetroMUV",
+            subtitle: "Formalización del propósito, resultado esperado, criterios de éxito, patrocinio y riesgos de alineación.",
+            frameworkStage: "ETAPA 1 · COMPRENSIÓN DEL MANDATO",
+            deliverable: "Ficha del Mandato v1.0",
+            client: "MetroMUV (Metro Emisora de Medios de Pago S.A.)",
+            horizon: "Q1–Q2 (Diseño y Piloto Ola 1)",
+            date: "Diciembre 2026",
+            owner: "OUTSIDE CO. · Non-linear thinkers"
+          },
+          initialRequest: {
+            clientVerbatimRequest: "Queremos crear un programa de lealtad para la tarjeta prepago MetroMUV enfocado primero en la red de comercios presentes en las estaciones de Metro para generar tráfico y uso de la tarjeta, y luego expandir el programa a comercios fuera de la red de Metro.",
+            triggerContext: "Alta base de usuarios que validan pasaje de transporte en Metro/Red, pero baja penetración de uso comercial en POS y necesidad de aumentar carga de saldo e ingresos por intercambio y alianzas.",
+            preconceivedSolutionAlert: "Solicitud menciona 'programa de lealtad' como herramienta inicial; se debe asegurar que el mecanismo responda al hábito diario de trayecto antes que a un catálogo genérico de puntos."
+          },
+          expectedOutcome: {
+            currentSituation: "MetroMUV es utilizada mayoritariamente como medio funcional de validación de transporte (pasaje QR / tarjeta), con baja frecuencia de compra en comercios y saldo cargado acotado al viaje.",
+            desiredSituation: "MetroMUV se convierte en el medio de pago preferido para las compras cotidianas del trayecto dentro de estaciones (Ola 1) y luego en comercios urbanos cercanos (Ola 2), elevando recargas y recurrencia.",
+            problemGapSynthesis: "Brecha entre el alto flujo diario de validación de transporte y la baja conversión transaccional en comercios físicos.",
+            decisionToEnable: "Definir el mecanismo de incentivos, la arquitectura de alianzas con locatarios de estaciones y el plan piloto antes de comprometer desarrollo tecnológico masivo."
+          },
+          successDefinition: {
+            successStatement: "Incrementar de forma medible la tasa de usuarios activos de transporte que realizan compras recurrentes con MetroMUV en comercios de estaciones, elevando el saldo promedio cargado.",
+            keyIndicators: [
+              "% de usuarios activos de transporte que realizan >= 2 compras POS/mes en estaciones",
+              "Frecuencia mensual de transacciones comerciales por tarjeta activa",
+              "Incremento en monto promedio de recarga mensual (float)",
+              "Tasa de adhesión y co-financiamiento de locatarios de estaciones piloto"
+            ],
+            timeHorizon: "90 días para diseño y piloto controlado en estaciones ancla; 6 meses para expansión Ola 1.",
+            knownConstraints: "Fricción cero en caja (tiempos de tránsito en Metro), presupuesto de subsidio acotado y necesidad de co-financiamiento comercial."
+          },
+          sponsorMap: {
+            executiveSponsor: "Gerencia General / Gerencia Comercial MetroMUV",
+            operationalOwner: "Líder de Producto, Alianzas Comerciales y Growth MetroMUV",
+            keyStakeholders: "Gerencia Comercial Metro de Santiago (locatarios), Riesgo/Cumplimiento Emisor Prepago, Tecnología y Marketing."
+          },
+          assumptionsAndRisks: {
+            assumptions: [
+              { id: "SUP-01", statement: "Los pasajeros que ya validan con MetroMUV están dispuestos a pagar en locales de estación si perciben un beneficio claro e inmediato.", validationPath: "Etapa 2 & Piloto" },
+              { id: "SUP-02", statement: "Los locatarios de estaciones valoran el tráfico incremental de MetroMUV y co-financiarán ofertas.", validationPath: "Entrevistas comerciales Etapa 2" }
+            ],
+            alignmentRisks: [
+              { id: "RSK-01", description: "Confundir éxito con emitir puntos o sumar cientos de convenios externos sin tráfico real en estaciones.", severity: "Alta", mitigation: "Anclar la Ola 1 exclusivamente en estaciones de alto flujo y métricas de frecuencia real." },
+              { id: "RSK-02", description: "Subsidiar transacciones sin exigir recurrencia ni recarga de saldo.", severity: "Media", mitigation: "Diseñar mecánica vinculada a repetición de uso y co-aporte de comercios." }
+            ]
+          }
+        }
+      },
+
+      /* ================= ETAPA 2 ================= */
+      "value-discovery": {
+        id: "value-discovery",
+        stageId: "stage-2",
+        code: "2.1",
+        title: "Value Discovery Report",
+        version: "v1.0",
+        purpose: "Identificar y mapear las fuentes de valor existentes, potenciales o subutilizadas, junto con activos, capacidades, relaciones, comportamientos y brechas de conocimiento, sintetizando oportunidades accionables.",
+        questionAnswered: "¿Dónde se genera valor actualmente, qué valor permanece oculto o subutilizado y qué comportamientos impulsan o limitan los resultados?",
+        guidingPrinciple: "El valor existe antes que la solución; el valor no siempre está completamente visible; los comportamientos explican los resultados.",
+        processSteps: [
+          "Identificar fuentes de valor existentes",
+          "Mapear activos relevantes (explotados vs. subutilizados)",
+          "Mapear capacidades diferenciales y subutilizadas",
+          "Mapear relaciones, redes y ecosistemas",
+          "Mapear comportamientos impulsores y limitantes",
+          "Registrar brechas de conocimiento",
+          "Sintetizar oportunidades de valor (no soluciones)"
+        ],
+        redFlags: [
+          "Transformar inmediatamente cada oportunidad en una solución o app.",
+          "Confundir tener un activo (base de datos o tráfico) con generar valor efectivo.",
+          "Basar el diagnóstico en opiniones declaradas en lugar de comportamientos observables.",
+          "Desconectar los hallazgos del resultado esperado de Etapa 1.",
+          "Convertir el descubrimiento en exploración académica interminable."
+        ],
+        qualityCriteria: [
+          "Separación estricta entre Oportunidad (posibilidad de capturar valor) y Solución.",
+          "Distinción clara entre hechos observables y brechas de conocimiento.",
+          "Trazabilidad directa al resultado esperado del mandato."
+        ],
+        outputNext: "Cierra Etapa 2 y alimenta Etapa 3: Strategic Prioritization Report.",
+        defaultPayload: {
+          deliverableType: "value-discovery",
+          metadata: {
+            title: "Value Discovery Report: Ecosistema MetroMUV",
+            subtitle: "Mapeo de fuentes de valor, activos subutilizados, comportamientos de trayecto y oportunidades de captura.",
+            frameworkStage: "ETAPA 2 · DESCUBRIMIENTO DE VALOR",
+            deliverable: "Value Discovery Report v1.0",
+            client: "MetroMUV",
+            horizon: "Diagnóstico Estratégico",
+            date: "Diciembre 2026",
+            owner: "OUTSIDE CO. · Non-linear thinkers"
+          },
+          discoveryAnchor: {
+            linkedExpectedOutcome: "Aumentar la conversión de usuarios de transporte MetroMUV hacia pagos recurrentes en comercios de estaciones y mayor saldo cargado.",
+            valueThesisSummary: "El mayor valor no visible reside en la intersección entre el hábito diario obligatorio del viaje en Metro y el consumo cotidiano al paso dentro de las estaciones, activo que ninguna fintech competidora posee."
+          },
+          valueSources: [
+            { id: "FV-01", name: "Flujo cautivo diario de validación de pasaje", category: "Flujo / Audiencia", evidence: "Millones de validaciones semanales en torniquetes con recurrencia lunes-viernes.", captureLevel: "Alto en transporte / Bajo en comercio" },
+            { id: "FV-02", name: "Red comercial instalada dentro de estaciones Metro", category: "Relación / Espacio Físico", evidence: "Locatarios de café, alimentación al paso, conveniencia y farmacia ubicados en la ruta natural del pasajero.", captureLevel: "Subutilizado por MetroMUV" },
+            { id: "FV-03", name: "Licencia prepago Visa + rieles QR propios", category: "Producto / Canal", evidence: "Capacidad de operar tanto en validación de transporte como en cualquier POS Visa o QR.", captureLevel: "Medio" }
+          ],
+          assetsAndCapabilities: {
+            assets: [
+              { name: "Base de usuarios activos de Pasaje QR / Tarjeta", type: "Audiencia", status: "Subutilizado", potential: "Alto potencial de cross-sell hacia compras de trayecto sin costo de adquisición." },
+              { name: "Data transaccional de origen/destino y horarios de viaje", type: "Datos", status: "Ignorado", potential: "Permite contextualizar ofertas según estación habitual y franja horaria." },
+              { name: "Marca e institucionalidad Metro de Santiago", type: "Marca", status: "Explotado", potential: "Genera confianza inmediata en locatarios y pasajeros." }
+            ],
+            capabilities: [
+              { name: "Procesamiento de pagos prepago y abono directo a saldo", status: "Consolidada", contribution: "Permite entregar cashback instantáneo en pesos reales sin intermediarios." },
+              { name: "Gestión comercial coordinada con locatarios de estaciones", status: "Subutilizada", contribution: "Clave para co-financiar beneficios y señalizar el punto de venta." }
+            ]
+          },
+          behavioralMap: {
+            valueDrivingBehaviors: [
+              { behavior: "Compra rápida al paso en horarios punta (café mañana, snack/colación tarde)", segment: "Conmutadores diarios", signal: "Validación de entrada/salida seguida de compra < 15 min en entorno estación." },
+              { behavior: "Recarga periódica de saldo para asegurar viajes de la semana", segment: "Usuarios recurrentes Metro", signal: "Recargas semanales o quincenales superiores al gasto mínimo de transporte." }
+            ],
+            valueLimitingBehaviors: [
+              { behavior: "Abrir otra app o sacar tarjeta bancaria tradicional en caja por costumbre", segment: "Usuarios multi-wallet", signal: "Validan Metro con MetroMUV pero pagan el café con débito/fintech." },
+              { behavior: "Cargar saldo exacto solo para el pasaje por temor a quedarse sin dinero para volver", segment: "Usuarios sensibles a saldo", signal: "Cargas unitarias de bajo monto." }
+            ]
+          },
+          knowledgeGaps: [
+            { id: "GAP-01", gap: "Elasticidad de conversión según tipo de incentivo (cashback % vs. pasaje bonificado tras N compras).", validationPath: "Piloto controlado en 3–5 estaciones" },
+            { id: "GAP-02", gap: "Disposición real de co-aporte porcentual por rubro de locatario dentro de estaciones.", validationPath: "Ronda de negociación comercial" }
+          ],
+          valueOpportunities: [
+            { id: "OPP-01", title: "Capturar el gasto cotidiano del trayecto dentro de estaciones", valueType: "Valor No Visible", targetBehavior: "Sustituir otro medio de pago por MetroMUV en compras de café, colación y conveniencia en estación.", description: "Posibilidad de transformar la validación diaria del pasaje en el disparador de compras en locales de la misma estación mediante incentivos de alta frecuencia." },
+            { id: "OPP-02", title: "Ampliar el saldo promedio cargado mediante billetera unificada viaje + compras", valueType: "Valor Visible", targetBehavior: "Aumentar monto y frecuencia de recarga semanal.", description: "Posibilidad de elevar el float y la permanencia de fondos al vincular recargas con beneficios tangibles en ruta." },
+            { id: "OPP-03", title: "Extender la captura de gasto hacia comercios urbanos cercanos a estaciones", valueType: "Valor No Visible", targetBehavior: "Uso de tarjeta MetroMUV fuera de torniquetes en el radio de caminata del pasajero.", description: "Posibilidad de monetizar la inteligencia de ruta para atraer comercios externos de alta frecuencia en una segunda ola." }
+          ]
+        }
+      },
+
+      /* ================= ETAPA 3 ================= */
+      "strategic-prioritization": {
+        id: "strategic-prioritization",
+        stageId: "stage-3",
+        code: "3.1",
+        title: "Strategic Prioritization Report",
+        version: "v1.0",
+        purpose: "Transformar los hallazgos y oportunidades de Etapa 2 en una base clara de decisión, separando oportunidades prioritarias (P1), secundarias (P2) y descartables (P3) con escenarios comparables y recomendación explícita.",
+        questionAnswered: "¿Qué oportunidad tiene mayor impacto, factibilidad y alineación con el mandato, y qué debemos perseguir primero, posponer y descartar?",
+        guidingPrinciple: "La complejidad es enemiga de la decisión; el conocimiento perfecto no existe. Decidir es elegir qué hacer y qué no hacer.",
+        processSteps: [
+          "Consolidar y depurar hallazgos de Etapa 2",
+          "Clasificar hallazgos (Críticos, Relevantes, Accesorios)",
+          "Evaluar potencial de impacto por oportunidad",
+          "Evaluar factibilidad operativa, técnica y financiera",
+          "Evaluar alineación con mandato y resultado esperado",
+          "Construir ranking de priorización (P1 / P2 / P3)",
+          "Comparar escenarios estratégicos alternativos",
+          "Formular recomendación explícita y registro de riesgos"
+        ],
+        redFlags: [
+          "Declarar que todo es prioritario y no descartar nada.",
+          "Evaluar oportunidades sin relación con comportamientos y resultados.",
+          "Pedir investigación infinita antes de tomar una decisión.",
+          "Crear matrices complejas de decenas de criterios que paralizan.",
+          "Sustentar recomendaciones solo en opiniones sin evidencia."
+        ],
+        qualityCriteria: [
+          "Corte explícito entre P1 (Perseguir Ahora), P2 (Posponer) y P3 (Descartar).",
+          "Escenarios comparables con trade-offs transparentes.",
+          "Recomendación accionable lista para entrar a Etapa 4."
+        ],
+        outputNext: "Cierra Etapa 3 y habilita Etapa 4: Diseño de Soluciones.",
+        defaultPayload: {
+          deliverableType: "strategic-prioritization",
+          metadata: {
+            title: "Strategic Prioritization Report: Hoja de Ruta Lealtad MetroMUV",
+            subtitle: "Evaluación de impacto, factibilidad y escenarios para secuencia Ola 1 (Estaciones) → Ola 2 (Comercio Urbano).",
+            frameworkStage: "ETAPA 3 · PRIORIZACIÓN ESTRATÉGICA",
+            deliverable: "Strategic Prioritization Report v1.0",
+            client: "MetroMUV",
+            horizon: "Decisión Ejecutiva",
+            date: "Diciembre 2026",
+            owner: "OUTSIDE CO. · Non-linear thinkers"
+          },
+          prioritizationAnchor: {
+            mandateObjective: "Convertir usuarios de transporte MetroMUV en compradores recurrentes en comercios de estaciones (Ola 1) y luego en comercios urbanos (Ola 2).",
+            decisionToMake: "Definir el foco inicial de diseño y despliegue para maximizar adopción con subsidio controlado.",
+            executiveSummary: "Se recomienda priorizar la captura del gasto cotidiano dentro de estaciones ancla (OPP-01) combinada con incentivos de recarga (OPP-02) como Ola 1, posponiendo la expansión a comercios externos (OPP-03) hasta validar densidad transaccional y co-financiamiento."
+          },
+          opportunityEvaluations: [
+            { id: "OPP-01", title: "Capturar gasto cotidiano del trayecto en red de estaciones", impact: "Alto", feasibility: "Alta", alignment: "Alta", speed: "Alta", priority: "P1 · Perseguir Ahora", rationale: "Aprovecha el flujo cautivo existente y acuerdos directos con locatarios Metro." },
+            { id: "OPP-02", title: "Vincular recarga de saldo con recompensas de uso comercial", impact: "Medio-Alto", feasibility: "Alta", alignment: "Alta", speed: "Alta", priority: "P1 · Perseguir Ahora", rationale: "Eleva float y resuelve el temor a quedarse sin saldo de viaje." },
+            { id: "OPP-03", title: "Expansión selectiva a comercios urbanos cercanos a estaciones", impact: "Alto", feasibility: "Media", alignment: "Alta", speed: "Media", priority: "P2 · Posponer (Ola 2)", rationale: "Requiere masa crítica y datos de ruta de Ola 1 para negociar co-aporte con marcas externas." },
+            { id: "OPP-04", title: "Catálogo masivo de descuentos e-commerce y rubros esporádicos", impact: "Bajo", feasibility: "Media", alignment: "Baja", speed: "Media", priority: "P3 · Descartar", rationale: "Compite frontalmente con Mercado Pago/Tenpo sin ventaja diferencial y quema presupuesto." }
+          ],
+          scenarios: [
+            {
+              id: "ESC-A",
+              name: "Escenario A · Big Bang Urbano (Estaciones + Ciudad desde Día 1)",
+              impact: "Medio (disperso)",
+              effort: "Alto presupuesto y alta complejidad comercial",
+              tradeOffs: "Diluye foco, exige subsidio propio elevado y compite sin diferenciación fuera del Metro.",
+              isRecommended: false
+            },
+            {
+              id: "ESC-B",
+              name: "Escenario B · Despliegue Progresivo por Olas (Estaciones Primero → Ciudad)",
+              impact: "Alto y sostenible",
+              effort: "Moderado y co-financiado",
+              tradeOffs: "Concentra esfuerzo inicial en 15–20 estaciones ancla para generar hábito y datos antes de salir al comercio externo.",
+              isRecommended: true
+            }
+          ],
+          recommendationAndRisks: {
+            recommendedPath: "Ejecutar el Escenario B: diseñar un sistema de lealtad contextual anclado en las categorías cotidianas dentro de estaciones de Metro (Ola 1), con reglas simples de recompensa en saldo/pasajes y criterios estrictos de graduación hacia comercios urbanos (Ola 2).",
+            nextImmediateStep: "Iniciar Etapa 4 (Paso 0: Benchmark Estratégico y Design Principles) sobre modelos de pago transporte + retail cotidiano.",
+            risks: [
+              { description: "Lentitud en cierre comercial con locatarios de estaciones.", mitigation: "Partir con piloto en 3–5 estaciones de alto flujo con cadenas ancla de café y conveniencia." },
+              { description: "Fricción en identificación del beneficio en caja.", mitigation: "Aplicar cashback automático por BIN/comercio sin exigir cupones ni códigos en POS." }
+            ]
+          }
+        }
+      },
+
+      /* ================= ETAPA 4 ================= */
+      "benchmark-report": {
+        id: "benchmark-report",
+        stageId: "stage-4",
+        code: "4.0A",
+        title: "Benchmark Report",
+        version: "v1.0",
+        purpose: "Identificar patrones transferibles, mecanismos probados, riesgos conocidos y oportunidades de diferenciación a partir de referentes directos y análogos antes de iniciar el diseño detallado.",
+        questionAnswered: "¿Qué podemos aprender de otros que enfrentaron problemas similares y cómo se posicionan frente a nuestro cliente?",
+        guidingPrinciple: "El benchmark existe para aprender y reinterpretar, nunca para copiar.",
+        processSteps: [
+          "Definir la pregunta central del benchmark",
+          "Definir universo de referencia (directos y análogos)",
+          "Construir perfiles de caso comparables",
+          "Mapear posicionamiento competitivo en 4 cuadrantes",
+          "Identificar patrones recurrentes y anti-patrones",
+          "Extraer aprendizajes transferibles e implicancias de diseño"
+        ],
+        redFlags: [
+          "Muchos casos descriptivos y pocos patrones reutilizables.",
+          "Referentes exclusivamente de la misma industria sin analogías.",
+          "Ausencia de anti-patrones o de mapa de posicionamiento con nota contextual.",
+          "Confundir herramientas tecnológicas con mecanismos de valor.",
+          "No generar Design Inputs accionables."
+        ],
+        qualityCriteria: [
+          "Síntesis crítica enfocada en comportamientos y mecanismos.",
+          "Reinterpretación adaptada a los activos y restricciones del cliente.",
+          "Insumos directos para Pattern Library y Design Principles."
+        ],
+        outputNext: "Alimenta Pattern Library y Design Principles en Etapa 4.",
+        defaultPayload: {
+          deliverableType: "benchmark-report",
+          metadata: {
+            title: "Benchmark Report: Programa de Lealtad MetroMUV",
+            subtitle: "Referentes prepago Chile (Mercado Pago, Tenpo, MACH) y transporte + retail global (Octopus Card, Suica + JRE POINT).",
+            frameworkStage: "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 0A",
+            deliverable: "Benchmark Report v1.0",
+            client: "MetroMUV",
+            horizon: "Ola 1 (Estaciones) → Ola 2 (Urbano)",
+            date: "Diciembre 2026",
+            owner: "OUTSIDE CO. · Non-linear thinkers"
+          },
+          benchmarkQuestion: "¿Qué mecanismos de fidelización, beneficios contextuales, experiencia digital y arquitectura de expansión utilizan las billeteras prepago líderes en Chile y los referentes globales de pago en transporte + retail cotidiano, y qué patrones puede reinterpretar MetroMUV?",
+          guidingPrinciple: "El benchmark existe para aprender y reinterpretar, nunca para copiar. La ventaja estructural de MetroMUV es la proximidad física y el hábito diario del trayecto en Metro.",
+          caseProfiles: [
+            { reference: "Mercado Pago", segment: "Prepago / Fintech Chile", mechanismAndBenefits: "Cashback instantáneo QR, descuentos por rubro y saldo remunerado.", appAndDigital: "Mapa de ofertas cercanas y pago QR en 1 paso.", behaviorTarget: "Concentrar gasto diario de baja fricción." },
+            { reference: "Tenpo", segment: "Prepago / Neobank Chile", mechanismAndBenefits: "Devoluciones en Tenpesos y promociones ancladas a días específicos.", appAndDigital: "App orientada a misiones y cashback visible en pesos.", behaviorTarget: "Activar hábito semanal y retener saldo." },
+            { reference: "Octopus Card", segment: "Transporte + Retail Global", mechanismAndBenefits: "Saldo único válido para metro y miles de comercios de paso (café, conveniencia).", appAndDigital: "Express Transit sin desbloquear teléfono y recarga móvil.", behaviorTarget: "Convertir cada viaje en micro-transacciones cotidianas." },
+            { reference: "Suica + JRE POINT", segment: "Transporte + Retail Global", mechanismAndBenefits: "Acumulación automática en comercios dentro de estaciones JR East canjeable en saldo de viaje.", appAndDigital: "Vinculación de tarjeta y carga inmediata de puntos como pasaje.", behaviorTarget: "Transformar la estación en destino de compra habitual." }
+          ],
+          positioningMap: {
+            title: "Mapa de Posicionamiento Competitivo",
+            subtitle: "Anclaje en Territorio Físico / Tránsito vs. Amplitud de Ecosistema Comercial y Beneficios.",
+            xAxis: { left: "FOCO NICHO / TRANSACCIONAL", right: "ECOSISTEMA AMPLIO DE BENEFICIOS Y COMERCIO" },
+            yAxis: { top: "ALTO ANCLAJE EN TRÁNSITO Y ESTACIONES", bottom: "SIN ANCLAJE FÍSICO EN TRANSPORTE" },
+            nodes: [
+              { name: "MetroMUV (Hoy / Meta Ola 1-2)", x: 24, y: 20, isClient: true, clientBadge: "CLIENTE · FOCO OLA 1→2", statusNote: "Alto anclaje en tránsito, expandiendo hacia ecosistema comercial en estaciones." },
+              { name: "Suica + JRE POINT", x: 76, y: 18, isClient: false, statusNote: "Estaciones + ecosistema comercial maduro." },
+              { name: "Octopus Card", x: 82, y: 30, isClient: false, statusNote: "Transporte + ubicuidad comercial cotidiana." },
+              { name: "Mercado Pago", x: 80, y: 78, isClient: false, statusNote: "Ecosistema amplio QR sin anclaje en transporte." },
+              { name: "Tenpo", x: 66, y: 72, isClient: false, statusNote: "Cashback y beneficios sin anclaje físico." },
+              { name: "MACH", x: 58, y: 84, isClient: false, statusNote: "Billetera digital sin anclaje en transporte." }
+            ],
+            footerNote: "Nota al pie del gráfico: MetroMUV compite actualmente en pagos prepago y validación de transporte, pero su Programa de Lealtad estructurado en la red de estaciones (Ola 1) y comercio urbano (Ola 2) se encuentra en diseño."
+          },
+          antiPatterns: [
+            { title: "Competir con un catálogo genérico de descuentos tipo banca", whyItFails: "Diluye presupuesto y pierde frente a fintechs con mayor escala." },
+            { title: "Agregar fricción o cupones en caja durante el trayecto", whyItFails: "En el Metro el tiempo es crítico; cualquier paso extra frena la conversión." }
+          ],
+          designInputs: [
+            { number: "01", title: "Anclar Ola 1 en comercios dentro de estaciones", detail: "Priorizar café, alimentación al paso, conveniencia y farmacia.", targetArtifact: "Arquitectura de Valor" },
+            { number: "02", title: "Recompensa directa en saldo MetroMUV o pasajes", detail: "Evitar tablas de puntos opacas.", targetArtifact: "Design Principles" }
+          ]
+        }
+      },
+
+      "pattern-library": {
+        id: "pattern-library",
+        stageId: "stage-4",
+        code: "4.0B",
+        title: "Pattern Library",
+        version: "v1.0",
+        purpose: "Capturar, clasificar y organizar mecanismos probados observados repetidamente en distintas industrias y benchmarks para acelerar el diseño y consolidar conocimiento reutilizable.",
+        questionAnswered: "¿Qué mecanismos parecen funcionar consistentemente cuando aparece un problema similar, por qué funcionan y qué riesgos conllevan?",
+        guidingPrinciple: "Outside no acumula casos; Outside acumula patrones.",
+        processSteps: [
+          "Revisar Benchmark Reports y proyectos previos",
+          "Separar patrones reutilizables de observaciones puntuales",
+          "Clasificar en las 10 categorías estándar Outside",
+          "Asignar nivel de evidencia empírica",
+          "Documentar descripción, casos, causalidad, riesgos e implicancias",
+          "Registrar anti-patrones y conectar con Design Principles"
+        ],
+        redFlags: [
+          "Confundir observaciones aisladas con patrones.",
+          "Registrar funcionalidades ('tener una app') en vez de mecanismos.",
+          "Patrones sin evidencia observable.",
+          "Patrones irreutilizables fuera de un caso único.",
+          "Biblioteca desconectada de implicancias de diseño."
+        ],
+        qualityCriteria: [
+          "Explica qué mecanismo funciona repetidamente y por qué.",
+          "Incluye los 8 campos obligatorios por patrón.",
+          "Puente directo hacia Design Principles."
+        ],
+        outputNext: "Alimenta directamente los Design Principles de Etapa 4.",
+        defaultPayload: {
+          deliverableType: "pattern-library",
+          metadata: {
+            title: "Pattern Library: Lealtad Contextual & Medios de Pago",
+            subtitle: "Mecanismos recurrentes validados para activar hábito comercial desde transacciones de alta frecuencia.",
+            frameworkStage: "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 0B",
+            deliverable: "Pattern Library v1.0",
+            client: "MetroMUV / Outside Knowledge Base",
+            horizon: "Reutilizable",
+            date: "Diciembre 2026",
+            owner: "OUTSIDE CO. · Non-linear thinkers"
+          },
+          libraryOverview: {
+            purposeStatement: "Sistematizar los mecanismos probados que permiten convertir un medio de pago de transporte en hábito de compra cotidiana.",
+            activeCategories: ["Activación", "Retención", "Engagement", "Monetización", "Partnerships"]
+          },
+          patterns: [
+            {
+              patternId: "PAT-01",
+              name: "Territorio Cautivo de Alta Frecuencia (Estación Primero)",
+              category: "Activación",
+              evidenceLevel: "Alta",
+              cases: ["Suica + JRE POINT", "Octopus Card"],
+              description: "Concentrar los primeros beneficios en el entorno físico de tránsito diario donde el usuario ya tiene su medio de pago activo.",
+              whyItWorks: "Elimina el costo de recordar ofertas externas aprovechando la proximidad física inmediata.",
+              risks: "Fricción en POS de locatarios poco digitalizados.",
+              designImplications: "Focalizar Ola 1 en locales dentro de estaciones con cashback automático por comercio."
+            },
+            {
+              patternId: "PAT-02",
+              name: "Moneda Simple en Pesos Reales o Pasajes",
+              category: "Retención",
+              evidenceLevel: "Alta",
+              cases: ["Tenpo (Tenpesos)", "MACH", "Suica + JRE POINT"],
+              description: "Traducir el incentivo directamente a saldo usable en la billetera o viajes bonificados.",
+              whyItWorks: "Comprensión instantánea del valor ahorrado sin tablas de conversión opacas.",
+              risks: "Subsidiar compras sin incrementar frecuencia mensual.",
+              designImplications: "Vincular abono de saldo a metas simples de repetición (ej. cada 4 compras en estación)."
+            },
+            {
+              patternId: "PAT-03",
+              name: "Anclaje en Rutina Diaria (3–4 Categorías Ancla)",
+              category: "Engagement",
+              evidenceLevel: "Media-Alta",
+              cases: ["Octopus Card", "Suica + JRE POINT"],
+              description: "Asociar la tarjeta con momentos repetitivos del trayecto (café mañana, colación, conveniencia, farmacia).",
+              whyItWorks: "Instala el hábito reflejo de pagar con MetroMUV antes que con otra tarjeta.",
+              risks: "Dispersar presupuesto en rubros de compra esporádica.",
+              designImplications: "Concentrar alianzas en 4 categorías de alta frecuencia diaria."
+            }
+          ]
+        }
+      },
+
+      "design-principles": {
+        id: "design-principles",
+        stageId: "stage-4",
+        code: "4.0C",
+        title: "Design Principles",
+        version: "v1.0",
+        purpose: "Transformar patrones observados, aprendizajes y objetivos del mandato en reglas de diseño explícitas, accionables y respaldadas por evidencia (máximo 10) que gobiernen las decisiones de la solución.",
+        questionAnswered: "¿Qué reglas explícitas e innegociables deben guiar el diseño de esta solución?",
+        guidingPrinciple: "Outside no diseña desde ocurrencias. Si eliminamos el principio y la solución no cambia, el principio es inútil.",
+        processSteps: [
+          "Revisar mandato, problema real y comportamientos objetivo",
+          "Revisar Pattern Library y evidencia acumulada",
+          "Formular cada principio con Regla, Justificación, Riesgo e Implicancia",
+          "Aplicar prueba de eliminación y verificar coherencia",
+          "Priorizar y acotar a un máximo de 10 principios"
+        ],
+        redFlags: [
+          "Principios obvios o vacíos ('poner al cliente al centro').",
+          "Principios sin evidencia o respaldo en patrones.",
+          "Superar el límite máximo de 10 principios.",
+          "Principios contradictorios sin resolución de trade-off."
+        ],
+        qualityCriteria: [
+          "Supera la prueba de eliminación modificando decisiones concretas.",
+          "Respaldado por evidencia y comprensible en segundos.",
+          "Máximo 10 principios priorizados."
+        ],
+        outputNext: "Gobierna Solution Thesis, Arquitectura de Valor, Experience Blueprint y Pilot Plan.",
+        defaultPayload: {
+          deliverableType: "design-principles",
+          metadata: {
+            title: "Design Principles: Programa de Lealtad MetroMUV",
+            subtitle: "Reglas explícitas y respaldadas por evidencia que gobiernan el diseño del sistema de lealtad.",
+            frameworkStage: "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 0C",
+            deliverable: "Design Principles v1.0",
+            client: "MetroMUV",
+            horizon: "Etapa 4 · Diseño",
+            date: "Diciembre 2026",
+            owner: "OUTSIDE CO. · Non-linear thinkers"
+          },
+          principlesOverview: {
+            mandateAnchor: "Convertir validación de transporte en preferencia de pago en comercios de estación y luego urbanos.",
+            eliminationTestRule: "Si eliminamos el principio y la solución no cambia, el principio es inútil.",
+            totalPrinciplesCount: 6
+          },
+          principles: [
+            {
+              principleId: "DP-01",
+              name: "Estación Primero, Ciudad Después",
+              originType: "Derivado de Pattern Library (PAT-01)",
+              rule: "Ninguna alianza externa (Ola 2) se activa antes de consolidar densidad de uso y oferta en las estaciones ancla de Metro (Ola 1).",
+              justification: "La estación es el único espacio físico cautivo donde MetroMUV tiene ventaja estructural frente a fintechs masivas.",
+              riskOfIgnoring: "Quemar presupuesto comercial compitiendo en desventaja fuera de la red.",
+              designImplication: "Estructurar hoja de ruta en dos olas con criterios explícitos de graduación."
+            },
+            {
+              principleId: "DP-02",
+              name: "Fricción Cero en Caja",
+              originType: "Principio Base Outside",
+              rule: "El beneficio debe activarse automáticamente al pagar con MetroMUV, sin exigir cupones, códigos QR secundarios ni validación manual del cajero.",
+              justification: "En el flujo del Metro cada segundo importa; pasos adicionales destruyen la adopción.",
+              riskOfIgnoring: "Abandono inmediato tras una mala experiencia en fila.",
+              designImplication: "Identificación automática por comercio/POS afiliado y abono directo en billetera."
+            },
+            {
+              principleId: "DP-03",
+              name: "Valor en Moneda Conocida (Pesos o Pasajes)",
+              originType: "Derivado de Pattern Library (PAT-02)",
+              rule: "Toda recompensa debe expresarse y abonarse en pesos en saldo MetroMUV o en pasajes bonificados, prohibiendo tablas de puntos opacas.",
+              justification: "La claridad inmediata acelera la comprensión y el hábito.",
+              riskOfIgnoring: "Baja percepción de valor y confusión del usuario.",
+              designImplication: "Mensaje único: 'Compra en estación y recibe saldo directo para viajar o comprar'."
+            },
+            {
+              principleId: "DP-04",
+              name: "Recompensar la Repetición, No el Golpe Único",
+              originType: "Principio Base Outside",
+              rule: "Los incentivos principales deben premiar la recurrencia semanal/mensual y la recarga, evitando subsidios a compras aisladas de una sola vez.",
+              justification: "El valor económico surge del hábito recurrente y el aumento de float.",
+              riskOfIgnoring: "Atraer cazadores de ofertas sin retención.",
+              designImplication: "Mecánica de retos simples (ej. 3 compras en ruta = abono inmediato)."
+            },
+            {
+              principleId: "DP-05",
+              name: "Beneficio Mutuo y Co-Financiamiento",
+              originType: "Principio Base Outside",
+              rule: "Todo comercio aliado debe co-financiar parte del incentivo a cambio de tráfico calificado y visibilidad en ruta.",
+              justification: "Un programa financiado 100% por el emisor no es escalable.",
+              riskOfIgnoring: "Deterioro de margen unitario por transacción.",
+              designImplication: "Modelo comercial compartido (ej. 70% comercio / 30% MetroMUV en piloto)."
+            },
+            {
+              principleId: "DP-06",
+              name: "Aprender de Cada Interacción de Ruta",
+              originType: "Principio Base Outside",
+              rule: "Cada transacción comercial debe vincularse con la estación y franja horaria de viaje para personalizar recomendaciones.",
+              justification: "La data transaccional convierte el uso en inteligencia para expandir la Ola 2.",
+              riskOfIgnoring: "Comunicaciones genéricas irrelevantes.",
+              designImplication: "Instrumentar eventos de viaje + compra desde el primer día del piloto."
+            }
+          ]
+        }
+      },
+
+      "solution-thesis": {
+        id: "solution-thesis",
+        stageId: "stage-4",
+        code: "4.1–4.2",
+        title: "Solution Thesis & Mecanismo Principal",
+        version: "v1.0",
+        purpose: "Establecer con claridad qué solución vamos a diseñar, qué problema resuelve, qué valor captura, qué comportamiento modifica y cuál es el mecanismo central que articula la intervención.",
+        questionAnswered: "¿Qué vamos a diseñar, qué problema resuelve, qué valor captura y cuál es el mecanismo central?",
+        guidingPrinciple: "El valor existe antes que la solución; los comportamientos explican los resultados.",
+        processSteps: [
+          "Sintetizar problema y oportunidad priorizada",
+          "Formular Solution Thesis (qué diseña, problema, valor, comportamiento, resultado)",
+          "Definir Mecanismo Principal y lógica operativa",
+          "Estructurar olas progresivas de despliegue",
+          "Definir guardrails estratégicos (qué sí / qué no)"
+        ],
+        redFlags: [
+          "Definir la tesis como lista de funcionalidades o plataformas.",
+          "Solución más compleja que el problema original.",
+          "No explicitar el comportamiento observable que cambia.",
+          "Captura de valor unilateral sin equilibrio económico."
+        ],
+        qualityCriteria: [
+          "Explicable en menos de 2 minutos con total claridad.",
+          "Conecta Propósito → Comportamiento → Valor → Mecanismo."
+        ],
+        outputNext: "Alimenta Paso 3: Arquitectura de Valor.",
+        defaultPayload: {
+          deliverableType: "solution-thesis",
+          metadata: {
+            title: "Solution Thesis & Mecanismo Principal: MetroMUV Ruta Rewards",
+            subtitle: "Definición conceptual del sistema de recompensa contextual en estaciones y expansión urbana.",
+            frameworkStage: "ETAPA 4 · DISEÑO DE SOLUCIONES · PASOS 1 Y 2",
+            deliverable: "Solution Thesis & Mecanismo Principal v1.0",
+            client: "MetroMUV",
+            horizon: "Ola 1 → Ola 2",
+            date: "Diciembre 2026",
+            owner: "OUTSIDE CO. · Non-linear thinkers"
+          },
+          solutionThesis: {
+            whatWeDesign: "Un sistema de lealtad contextual de dos olas ('MetroMUV Ruta') integrado nativamente en la cuenta prepago, que convierte la validación diaria del pasaje en el disparador automático de recompensas en comercios de estaciones (Ola 1) y comercios urbanos cercanos (Ola 2).",
+            problemSolved: "Supera la percepción de MetroMUV como herramienta exclusiva de transporte y evita quemar presupuesto compitiendo con catálogos genéricos de descuentos frente a fintechs masivas.",
+            valueCaptured: {
+              usuario: "Ahorro inmediato en pesos reales (cashback directo a billetera o pasajes bonificados) en compras cotidianas de su trayecto, sin fricción en caja.",
+              negocio: "Mayor saldo cargado (float), crecimiento en transacciones Visa POS, ingresos por co-financiamiento comercial y retención activa.",
+              aliados: "Tráfico incremental calificado en horas de flujo real y trazabilidad de conversión sin descuentos masivos indiscriminados."
+            },
+            targetBehavior: "Pasar de usar MetroMUV solo en el torniquete a pagar con MetroMUV las compras cotidianas del trayecto (café, colación, conveniencia, farmacia) y recargar saldo unificado.",
+            expectedOutcome: "Aumentar la penetración de uso comercial en base activa de transporte, frecuencia mensual POS y ticket de recarga."
+          },
+          coreMechanism: {
+            mechanismType: "Loyalty Contextual por Proximidad y Frecuencia",
+            mechanismName: "Viaja + Compra en Ruta = Saldo Directo",
+            howItWorks: [
+              "1. El pasajero viaja y valida su pasaje con MetroMUV en estaciones de la red.",
+              "2. Al pagar con su tarjeta/app MetroMUV en comercios adheridos de la estación (categorías ancla), el sistema reconoce la transacción automáticamente sin cupones.",
+              "3. Al completar compras cotidianas o en horarios/locales destacados, recibe abono directo en pesos en su billetera MetroMUV (usable en pasajes o nuevas compras)."
+            ],
+            whyThisMechanism: "Combina simpleza absoluta en caja, moneda conocida (pesos/pasajes) y la ventaja física inimitable de las estaciones de Metro."
+          },
+          deploymentWaves: [
+            { wave: "Ola 1 · Territorio Cautivo Metro", focus: "Locatarios dentro de estaciones ancla en 4 categorías cotidianas (café, comida al paso, conveniencia, farmacia)." },
+            { wave: "Ola 2 · Expansión Urbana Inteligente", focus: "Comercios externos cercanos a estaciones y rubros recurrentes de barrio, activados según inteligencia de ruta y co-aporte." }
+          ]
+        }
+      },
+
+      "arquitectura-valor": {
+        id: "arquitectura-valor",
+        stageId: "stage-4",
+        code: "4.3",
+        title: "Arquitectura de Valor",
+        version: "v1.0",
+        purpose: "Modelar de forma explícita y equilibrada quién entrega valor, quién lo recibe y cómo circula entre todos los actores del sistema en los planos de experiencia, económico y de datos.",
+        questionAnswered: "¿Quién entrega valor, quién lo recibe y cómo circula entre los actores para asegurar sostenibilidad económica?",
+        guidingPrinciple: "Las relaciones unilaterales se deterioran; organización, audiencia y aliados deben capturar valor simultáneamente.",
+        processSteps: [
+          "Mapear todos los actores indispensables del ecosistema",
+          "Identificar activos y aportes de cada actor",
+          "Definir matriz Entrega ↔ Recepción por actor",
+          "Trazar flujos de Experiencia, Económicos y de Datos",
+          "Verificar sostenibilidad financiera y mitigación de asimetrías"
+        ],
+        redFlags: [
+          "Subsidio puro que destruye margen sin retorno conductual.",
+          "Exigir aporte a aliados sin entregarles tráfico o ventas medibles.",
+          "Ignorar el flujo de datos e inteligencia entre interacciones.",
+          "Confundir Arquitectura de Valor con diagrama técnico de APIs."
+        ],
+        qualityCriteria: [
+          "Equilibrio verificable de Entrega ↔ Recepción para todos los actores.",
+          "Sostenibilidad financiera explícita."
+        ],
+        outputNext: "Alimenta Paso 4: Experience Blueprint y Paso 5: Capability Map.",
+        defaultPayload: {
+          deliverableType: "arquitectura-valor",
+          metadata: {
+            title: "Arquitectura de Valor: Ecosistema MetroMUV Ruta",
+            subtitle: "Modelo de intercambio mutuo entre Pasajero/Usuario, MetroMUV, Locatarios de Estación y Comercios Urbanos.",
+            frameworkStage: "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 3",
+            deliverable: "Arquitectura de Valor v1.0",
+            client: "MetroMUV",
+            horizon: "Ola 1 → Ola 2",
+            date: "Diciembre 2026",
+            owner: "OUTSIDE CO. · Non-linear thinkers"
+          },
+          architectureThesis: {
+            coreLogic: "MetroMUV articula el flujo diario de pasajeros con la oferta comercial de estaciones y entorno urbano, transformando atención y tránsito cautivo en transacciones co-financiadas.",
+            sustainabilityModel: "El incentivo al usuario se financia mediante co-aporte comercial del locatario/marca aliada (70%–80%) más inversión táctica de activación de MetroMUV (20%–30%), compensada por intercambio Visa y mayor float."
+          },
+          actors: [
+            {
+              name: "Usuario / Pasajero MetroMUV",
+              role: "Consumidor en tránsito y tarjetahabiente",
+              delivers: ["Recarga de saldo en billetera", "Preferencia de pago en POS comerciales", "Señales de ruta y frecuencia de compra"],
+              receives: ["Cashback directo en pesos / pasajes bonificados", "Rapidez de pago único viaje + comercio", "Ofertas relevantes en su estación habitual"],
+              keyBehaviorRequired: "Pagar con MetroMUV sus compras cotidianas en estación y mantener saldo cargado."
+            },
+            {
+              name: "MetroMUV (Emisor & Orquestador)",
+              role: "Plataforma de pago, datos e incentivos",
+              delivers: ["Tráfico calificado de pasajeros hacia comercios", "Acreditación automática sin fricción en caja", "Comunicación segmentada por estación/horario"],
+              receives: ["Comisiones de intercambio Visa POS", "Mayor saldo promedio cargado (float)", "Co-financiamiento comercial y retención"],
+              keyBehaviorRequired: "Operar reglas simples, abonar beneficios al instante y compartir reportería de impacto."
+            },
+            {
+              name: "Locatarios Estaciones (Ola 1) & Comercios Urbanos (Ola 2)",
+              role: "Red de aceptación y co-financiamiento",
+              delivers: ["Co-aporte económico sobre ventas generadas", "Señalética visible en punto de venta", "Ofertas ancla de alta rotación"],
+              receives: ["Incremento de tráfico y ticket en horas valle/punta", "Recurrencia de clientes de trayecto", "Medición real de ventas atribuidas"],
+              keyBehaviorRequired: "Aceptar pago sin fricción y co-financiar descuentos por conversión real."
+            }
+          ],
+          valueFlows: [
+            { from: "Comercios Aliados", to: "Usuario MetroMUV", flowType: "Económico / Experiencia", mechanism: "Cashback automático en saldo MetroMUV al pagar en local adherido." },
+            { from: "Usuario MetroMUV", to: "MetroMUV & Comercios", flowType: "Económico / Datos", mechanism: "Transacción POS Visa + señal de estación y frecuencia horaria." },
+            { from: "MetroMUV", to: "Comercios Aliados", flowType: "Datos / Experiencia", mechanism: "Visibilidad en app contextual por estación + dashboard de ventas incrementales." }
+          ]
+        }
+      },
+
+      "experience-blueprint": {
+        id: "experience-blueprint",
+        stageId: "stage-4",
+        code: "4.4",
+        title: "Experience Blueprint",
+        version: "v1.0",
+        purpose: "Traducir la Arquitectura de Valor en una secuencia de interacciones reales (Antes, Durante y Después), identificando momentos críticos, fricciones, respaldo backstage y señales capturadas.",
+        questionAnswered: "¿Cómo vive la audiencia la solución paso a paso, dónde eliminamos fricción y qué ocurre detrás de escena?",
+        guidingPrinciple: "La sofisticación aumenta hacia adentro; la simplicidad aumenta hacia afuera.",
+        processSteps: [
+          "Delimitar horizonte del journey (Antes → Durante → Después)",
+          "Mapear etapas, comportamiento objetivo y puntos de contacto",
+          "Identificar momentos críticos (Moments of Truth)",
+          "Diseñar mitigación explícita de fricciones",
+          "Conectar frontstage con reglas backstage y señales capturadas"
+        ],
+        redFlags: [
+          "Aumentar pasos de registro o validación antes de entregar valor.",
+          "Confundir Experience Blueprint con calendario de envíos push/email.",
+          "Ignorar la experiencia física en torniquete y punto de venta.",
+          "No capturar señales observables en cada etapa."
+        ],
+        qualityCriteria: [
+          "Valor visible temprano y fricción mínima en caja.",
+          "Conexión clara frontstage ↔ backstage ↔ señal."
+        ],
+        outputNext: "Alimenta Paso 5: Capability Map y Paso 7: Artefactos Tangibles.",
+        defaultPayload: {
+          deliverableType: "experience-blueprint",
+          metadata: {
+            title: "Experience Blueprint: Journey del Pasajero-Comprador MetroMUV",
+            subtitle: "Diseño de experiencia sin fricción desde la recarga y el viaje hasta la compra y recompensa en estación.",
+            frameworkStage: "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 4",
+            deliverable: "Experience Blueprint v1.0",
+            client: "MetroMUV",
+            horizon: "End-to-End Journey",
+            date: "Diciembre 2026",
+            owner: "OUTSIDE CO. · Non-linear thinkers"
+          },
+          experienceOverview: {
+            experiencePromise: "Tu misma tarjeta de viaje te devuelve saldo automático cada vez que compras en tu ruta diaria, sin cupones ni pasos extra.",
+            timeToFirstValue: "Inmediato en la primera compra elegible dentro de la estación.",
+            corePrinciplesApplied: ["Fricción Cero en Caja", "Valor en Moneda Conocida", "Aprender de Cada Interacción"]
+          },
+          journeyStages: [
+            {
+              stageId: "01",
+              stageName: "Descubrimiento y Recarga Unificada",
+              phase: "Antes",
+              userGoal: "Cargar saldo para moverse en la semana con tranquilidad.",
+              targetBehavior: "Recargar monto mayor para cubrir pasajes + compras al paso.",
+              touchpoints: "App MetroMUV (Home / Carga de Saldo) y señalética en acceso estación.",
+              valueDelivered: "Claridad de que el mismo saldo sirve para viajar y ganar cashback en locales de estación.",
+              backstageTrigger: "Detección de usuario activo de transporte sin compras POS recientes.",
+              signalCaptured: "Monto de recarga y visualización de comercios activos en estación habitual."
+            },
+            {
+              stageId: "02",
+              stageName: "Validación de Viaje & Trigger Contextual",
+              phase: "Durante",
+              userGoal: "Ingresar o salir rápido de la estación en su trayecto diario.",
+              targetBehavior: "Identificar local adherido en su estación sin desviarse de su ruta.",
+              touchpoints: "Torniquete Metro + Señalética POP en local de estación + Notificación contextual ligera.",
+              valueDelivered: "Recordatorio oportuno en el momento y lugar exacto.",
+              backstageTrigger: "Evento de validación en estación con comercios ancla activos.",
+              signalCaptured: "Estación, franja horaria y apertura/interacción con aviso."
+            },
+            {
+              stageId: "03",
+              stageName: "Pago en Caja & Abono Automático",
+              phase: "Durante",
+              userGoal: "Pagar su café/colación en segundos sin retrasar la fila.",
+              targetBehavior: "Pagar con tarjeta física o digital MetroMUV en el POS.",
+              touchpoints: "POS del comercio en estación + Comprobante/Push instantáneo en App.",
+              valueDelivered: "Confirmación inmediata de cashback abonado directo a su billetera MetroMUV.",
+              backstageTrigger: "Matching automático de Merchant ID afiliado + regla de recompensa.",
+              signalCaptured: "Transacción POS, ticket promedio, rubro y tiempo transcurrido desde validación Metro."
+            },
+            {
+              stageId: "04",
+              stageName: "Progreso y Recurrencia Semanal",
+              phase: "Después",
+              userGoal: "Aprovechar su saldo acumulado en próximos viajes o compras.",
+              targetBehavior: "Repetir compra en ruta para completar meta semanal y recargar nuevamente.",
+              touchpoints: "Barra de progreso simple en App MetroMUV.",
+              valueDelivered: "Sensación tangible de ahorro mensual en transporte y compras cotidianas.",
+              backstageTrigger: "Conteo de compras recurrentes y gatillo de bono de continuidad.",
+              signalCaptured: "Frecuencia mensual, tasa de retención y crecimiento de saldo promedio."
+            }
+          ],
+          criticalMoments: [
+            {
+              momentName: "Momento en Caja (10 segundos decisivos)",
+              stageRef: "03 · Pago en Caja",
+              frictionRisk: "Si el usuario debe activar un cupón o explicar una promo al cajero, abandona.",
+              designResolution: "Regla 100% automática por pago con MetroMUV en comercio afiliado."
+            },
+            {
+              momentName: "Temor a quedarse sin saldo de pasaje",
+              stageRef: "01 · Recarga Unificada",
+              frictionRisk: "Usuario evita gastar en tiendas para no quedarse sin pasaje de vuelta.",
+              designResolution: "Indicador visual de 'Saldo protegido para tus próximos 2 viajes' + recarga rápida en 1 toque."
+            }
+          ]
+        }
+      },
+
+      "capability-map": {
+        id: "capability-map",
+        stageId: "stage-4",
+        code: "4.5",
+        title: "Capability Map",
+        version: "v1.0",
+        purpose: "Identificar y evaluar las capacidades habilitadoras en personas, datos, procesos, tecnología y partners necesarias para operar la solución, aprovechando activos existentes antes de crear nuevos.",
+        questionAnswered: "¿Qué habilidades organizacionales y habilitadores se requieren en personas, datos, procesos, tecnología y partners para operar en piloto y escala?",
+        guidingPrinciple: "Aprovechar activos existentes antes de crear nuevos; una solución no debe depender completamente de tecnología.",
+        processSteps: [
+          "Derivar requerimientos desde Arquitectura de Valor y Experience Blueprint",
+          "Clasificar en los 5 dominios (Personas, Datos, Procesos, Tecnología, Partners)",
+          "Diagnosticar brechas (Lista / Subutilizada / Brecha Media / Crítica)",
+          "Separar solución liviana para Piloto vs. arquitectura de Escala",
+          "Asignar dueños y gobernanza operativa"
+        ],
+        redFlags: [
+          "Reducir el mapa a una lista de compras de software.",
+          "Ignorar capacidades comerciales, de punto de venta o gobernanza.",
+          "Exigir arquitectura de escala masiva para ejecutar el piloto.",
+          "Dejar capacidades críticas sin responsable claro."
+        ],
+        qualityCriteria: [
+          "Cobertura equilibrada de las 5 dimensiones Outside.",
+          "Distinción clara entre operación mínima viable (piloto) y escala."
+        ],
+        outputNext: "Alimenta Paso 6: Measurement Model y Paso 8: Pilot Plan.",
+        defaultPayload: {
+          deliverableType: "capability-map",
+          metadata: {
+            title: "Capability Map: Habilitadores MetroMUV Ruta",
+            subtitle: "Mapeo de capacidades en Personas, Datos, Procesos, Tecnología y Partners para Ola 1 y Ola 2.",
+            frameworkStage: "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 5",
+            deliverable: "Capability Map v1.0",
+            client: "MetroMUV",
+            horizon: "Piloto → Escala",
+            date: "Diciembre 2026",
+            owner: "OUTSIDE CO. · Non-linear thinkers"
+          },
+          capabilityOverview: {
+            coreReadinessSummary: "MetroMUV cuenta con rieles de pago Visa/QR y base de usuarios activa; el mayor esfuerzo inicial está en la articulación comercial con locatarios de estación y la conciliación automática de cashback.",
+            existingAssetsLeveraged: ["App MetroMUV operativa", "Base activa de validadores Pasaje QR/Tarjeta", "Relación institucional Metro de Santiago con locatarios"],
+            buildVsBuyOrPartnerLogic: "Operar el piloto con reglas de motor de cashback livianas sobre transacciones Visa existentes antes de construir desarrollos complejos."
+          },
+          capabilityDomains: [
+            {
+              domainName: "Personas & Gobernanza",
+              readinessScore: 60,
+              capabilities: [
+                { name: "Célula conjunta Comercial MetroMUV + Locatarios Metro", status: "Brecha Media", pilotRequirement: "Equipo dedicado para cerrar 15–20 locales en 5 estaciones piloto.", scaleRequirement: "Ejecutivos comerciales dedicados por línea y expansión urbana.", owner: "Gerencia Comercial" }
+              ]
+            },
+            {
+              domainName: "Datos & Analítica",
+              readinessScore: 75,
+              capabilities: [
+                { name: "Cruce de eventos de validación de estación con compras POS", status: "Subutilizada", pilotRequirement: "Tablero semanal de cohorte piloto (viaje + compra).", scaleRequirement: "Motor en tiempo real de propensión y recomendación por ruta.", owner: "Data & Analytics" }
+              ]
+            },
+            {
+              domainName: "Procesos & Operación",
+              readinessScore: 35,
+              capabilities: [
+                { name: "Liquidación y facturación de co-aporte con comercios", status: "Brecha Crítica", pilotRequirement: "Liquidación quincenal semi-automatizada por Merchant ID.", scaleRequirement: "Clearing automático mensual integrado a facturación.", owner: "Operaciones & Finanzas" }
+              ]
+            },
+            {
+              domainName: "Tecnología & Canales",
+              readinessScore: 95,
+              capabilities: [
+                { name: "Abono automático de cashback en billetera prepago", status: "Lista", pilotRequirement: "Reglas de abono batch diario o instantáneo por comercio afiliado.", scaleRequirement: "Motor dinámico de reglas por frecuencia, horario y categoría.", owner: "Producto & Tecnología" }
+              ]
+            },
+            {
+              domainName: "Partners & Ecosistema",
+              readinessScore: 60,
+              capabilities: [
+                { name: "Onboarding rápido y señalética POP en locales de estación", status: "Brecha Media", pilotRequirement: "Kit POP estandarizado en caja + capacitación breve a locatarios.", scaleRequirement: "Portal de autogestión y reportes para marcas aliadas.", owner: "Alianzas & Trade" }
+              ]
+            }
+          ]
+        }
+      },
+
+      "measurement-model": {
+        id: "measurement-model",
+        stageId: "stage-4",
+        code: "4.6",
+        title: "Measurement Model",
+        version: "v1.0",
+        purpose: "Definir un sistema claro y accionable de medición conectando hipótesis falsables, señales conductuales observables (causas), métricas de resultado (consecuencias) y umbrales de decisión.",
+        questionAnswered: "¿Cómo sabremos con evidencia si la solución funciona y qué comportamientos observables explican los resultados?",
+        guidingPrinciple: "Los comportamientos explican los resultados; toda solución debe poder validarse desde el diseño.",
+        processSteps: [
+          "Traducir Solution Thesis en hipótesis falsables",
+          "Separar Comportamientos (causas) de Resultados (consecuencias)",
+          "Definir señales tempranas por etapa del journey",
+          "Establecer KPIs, baselines, metas y métricas guardrail",
+          "Definir umbrales explícitos de decisión para Etapa 5"
+        ],
+        redFlags: [
+          "Medir solo vanidad o actividad (clics, descargas, puntos emitidos).",
+          "Carecer de hipótesis falsables ni umbrales de éxito.",
+          "Omitir métricas guardrail de margen y subsidio."
+        ],
+        qualityCriteria: [
+          "Causalidad explícita Comportamiento → Resultado.",
+          "Umbrales claros para Escalar, Iterar, Pausar o Abandonar."
+        ],
+        outputNext: "Alimenta Paso 7: Artefactos Tangibles, Paso 8: Pilot Plan y Etapa 5.",
+        defaultPayload: {
+          deliverableType: "measurement-model",
+          metadata: {
+            title: "Measurement Model: MetroMUV Ruta Rewards",
+            subtitle: "Registro de hipótesis, cadena comportamiento-resultado, KPIs y umbrales de decisión.",
+            frameworkStage: "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 6",
+            deliverable: "Measurement Model v1.0",
+            client: "MetroMUV",
+            horizon: "Piloto & Escala",
+            date: "Diciembre 2026",
+            owner: "OUTSIDE CO. · Non-linear thinkers"
+          },
+          measurementOverview: {
+            northStarOutcome: "Porcentaje de usuarios activos de transporte MetroMUV con recurrencia comercial mensual (>= 3 compras POS/mes) y margen neto positivo por usuario.",
+            behaviorToOutcomeChain: "Incentivo simple en estación → Pago con MetroMUV en compra al paso + Mayor recarga semanal → Mayor intercambio Visa, float y retención.",
+            instrumentationPrinciple: "Aprovechar logs de validación QR/Tarjeta y transacciones Visa POS sin requerir encuestas masivas."
+          },
+          hypothesesRegister: [
+            {
+              hypothesisId: "H1",
+              statement: "Si ofrecemos cashback directo en saldo MetroMUV en cafés y locales de conveniencia dentro de estaciones ancla, al menos el 18% de los pasajeros habituales de esas estaciones realizará una compra comercial en 30 días.",
+              targetBehavior: "Primer pago POS con MetroMUV en comercio de estación.",
+              earlySignal: "Tasa de conversión en caja dentro de los 15 minutos posteriores a validar pasaje.",
+              validationMetric: "% de activación comercial sobre cohorte expuesta.",
+              successThreshold: ">= 18% en 30 días (vs. baseline actual ~4%)."
+            },
+            {
+              hypothesisId: "H2",
+              statement: "Si vinculamos un bono adicional al completar 3 compras en ruta en el mes, los usuarios activados aumentarán su frecuencia comercial a >= 3.5 compras/mes y su recarga promedio en +25%.",
+              targetBehavior: "Repetición semanal de uso en comercios y recarga unificada.",
+              earlySignal: "Segunda compra dentro de los 10 días posteriores a la primera.",
+              validationMetric: "Frecuencia mensual de compras POS y ticket promedio de recarga.",
+              successThreshold: ">= 3.5 compras/mes y +25% recarga vs. grupo control."
+            },
+            {
+              hypothesisId: "H3",
+              statement: "Los locatarios de estaciones ancla aceptarán co-financiar al menos el 70% del cashback a cambio de tráfico incremental medible.",
+              targetBehavior: "Adhesión comercial y renovación tras primer mes de piloto.",
+              earlySignal: "Tasa de cierre en reuniones comerciales piloto.",
+              validationMetric: "% de incentivo cubierto por co-aporte de comercios.",
+              successThreshold: ">= 70% de co-financiamiento promedio."
+            }
+          ],
+          kpiTree: [
+            { kpiName: "Tasa de Activación Comercial en Estación", kpiCategory: "Comerciales", causalRole: "Comportamiento", definition: "Usuarios con >=1 compra POS en estación / Total usuarios que validaron en estación piloto.", baseline: "4.2%", target: ">= 18.0%" },
+            { kpiName: "Frecuencia Mensual de Compra POS", kpiCategory: "Retención de Clientes", causalRole: "Comportamiento", definition: "Promedio de transacciones comerciales por usuario activado al mes.", baseline: "1.3", target: ">= 3.5" },
+            { kpiName: "Monto Promedio de Recarga Mensual (Float)", kpiCategory: "Financieros", causalRole: "Resultado", definition: "Pesos cargados promedio por usuario activo al mes.", baseline: "$18.500", target: ">= $23.500 (+27%)" },
+            { kpiName: "Co-Financiamiento Comercial Efectivo", kpiCategory: "Financieros", causalRole: "Guardrail", definition: "% del cashback total financiado directamente por locatarios adheridos.", baseline: "0%", target: ">= 70%" },
+            { kpiName: "Tasa de Fricción / Reclamos en Caja", kpiCategory: "Atención al Cliente", causalRole: "Guardrail", definition: "% de transacciones piloto con incidencia en abono o caja.", baseline: "0%", target: "< 2.5%" },
+            { kpiName: "Tiempo de Onboarding de Locatario Piloto", kpiCategory: "Gestión", causalRole: "Comportamiento", definition: "Días hábiles desde firma de acuerdo hasta habilitación POP y Merchant ID.", baseline: "15 días", target: "<= 5 días" }
+          ],
+          preDesignedKpiLibrary: [
+            {
+              category: "Financieros",
+              description: "Miden captura de valor económico, margen unitario, co-financiamiento y retorno de inversión.",
+              kpis: [
+                { id: "KPI-FIN-01", name: "Margen Neto por Usuario Activo (Unit Economics)", formula: "(Ingresos Intercambio + Float + Co-funding) - Costo Subsidio Neto", stage5Candidate: true },
+                { id: "KPI-FIN-02", name: "Ratio de Co-Financiamiento de Aliados (%)", formula: "Aporte Económico Aliados / Total Beneficios Entregados", stage5Candidate: true },
+                { id: "KPI-FIN-03", name: "Payback Period de Incentivo de Activación", formula: "Costo de Adquisición/Activación / Margen Mensual Incremental", stage5Candidate: true },
+                { id: "KPI-FIN-04", name: "Incremento en Saldo Promedio Cargado (Float)", formula: "Saldo Medio Mensual Cohorte Piloto vs. Grupo Control", stage5Candidate: true }
+              ]
+            },
+            {
+              category: "Comerciales",
+              description: "Miden conversión transaccional, expansión de red aliada, ticket promedio y cross-sell.",
+              kpis: [
+                { id: "KPI-COM-01", name: "Tasa de Activación Comercial (Cross-Sell)", formula: "Usuarios Activos Base que realizan >=1 compra en ecosistema / Total Base Expuesta", stage5Candidate: true },
+                { id: "KPI-COM-02", name: "Ticket Promedio Transaccional", formula: "Volumen Bruto de Ventas (GMV) / Número de Transacciones", stage5Candidate: true },
+                { id: "KPI-COM-03", name: "Tasa de Adhesión de Comercios / Aliados Objetivo", formula: "Comercios Activos Operando / Total Comercios Prospectados", stage5Candidate: true },
+                { id: "KPI-COM-04", name: "Participación de Gasto (Share of Wallet en Ruta)", formula: "Gasto con Medio de Pago Cliente / Gasto Estimado en Categorías Ancla", stage5Candidate: false }
+              ]
+            },
+            {
+              category: "Gestión",
+              description: "Miden velocidad de ejecución operativa, cumplimiento de hitos, calidad de instrumentación y eficiencia interna.",
+              kpis: [
+                { id: "KPI-GES-01", name: "Tiempo de Habilitación (Time-to-Live) de Aliado", formula: "Días corridos entre cierre comercial y operación en vivo con señalética", stage5Candidate: true },
+                { id: "KPI-GES-02", name: "Tasa de Precisión de Acreditación Automática", formula: "Beneficios abonados sin intervención manual / Total transacciones elegibles", stage5Candidate: true },
+                { id: "KPI-GES-03", name: "Cumplimiento de SLA de Conciliación y Liquidación", formula: "% de cierres quincenales/mensuales liquidados en plazo con aliados", stage5Candidate: false },
+                { id: "KPI-GES-04", name: "Cobertura de Instrumentación de Señales", formula: "% de etapas del Experience Blueprint con eventos trazables activos", stage5Candidate: true }
+              ]
+            },
+            {
+              category: "Atención al Cliente",
+              description: "Miden fricción percibida, claridad de propuesta, resolución de incidencias y satisfacción en punto de contacto.",
+              kpis: [
+                { id: "KPI-ATC-01", name: "Tasa de Fricción / Contacto por Transacción", formula: "Tickets o consultas sobre beneficios / Total transacciones con beneficio", stage5Candidate: true },
+                { id: "KPI-ATC-02", name: "Customer Effort Score (CES) en Canje / Uso", formula: "Puntaje promedio de facilidad percibida en caja o app (escala 1–7)", stage5Candidate: true },
+                { id: "KPI-ATC-03", name: "Tiempo Medio de Resolución de Discrepancias (MTTR)", formula: "Horas promedio desde reclamo de abono no recibido hasta resolución", stage5Candidate: false },
+                { id: "KPI-ATC-04", name: "Índice de Comprensión de Propuesta de Valor", formula: "% de usuarios piloto que explican correctamente cómo ganar/usar el beneficio", stage5Candidate: true }
+              ]
+            },
+            {
+              category: "Retención de Clientes",
+              description: "Miden hábito recurrente, permanencia por cohorte, frecuencia de uso y LTV de relación.",
+              kpis: [
+                { id: "KPI-RET-01", name: "Tasa de Segunda Compra (Habit Loop Trigger)", formula: "Usuarios que realizan una 2da compra dentro de 14 días / Usuarios con 1ra compra", stage5Candidate: true },
+                { id: "KPI-RET-02", name: "Frecuencia Mensual de Uso Recurrente", formula: "Promedio de transacciones activas por usuario retenido al mes", stage5Candidate: true },
+                { id: "KPI-RET-03", name: "Retención de Cohorte a 30 / 60 / 90 Días", formula: "Usuarios activos en mes N / Usuarios activados en mes 0", stage5Candidate: true },
+                { id: "KPI-RET-04", name: "Tasa de Reactivación de Usuarios Dormidos", formula: "Usuarios sin uso >30 días que vuelven a transaccionar tras nudge contextual", stage5Candidate: false }
+              ]
+            }
+          ]
+        }
+      },
+
+      "artefactos-tangibles": {
+        id: "artefactos-tangibles",
+        stageId: "stage-4",
+        code: "4.7",
+        title: "Artefactos Tangibles",
+        version: "v1.0",
+        purpose: "Traducir las decisiones de la solución en piezas concretas, visibles y manipulables (wireframes, diagramas, piezas POP en punto de venta y dashboards conceptuales) para alinear y validar antes de desarrollar a escala.",
+        questionAnswered: "¿Cómo se ve, se entiende y se opera concretamente la solución en el mundo real antes de construirla a escala?",
+        guidingPrinciple: "Los clientes compran soluciones, no frameworks; la claridad es parte del trabajo.",
+        processSteps: [
+          "Seleccionar momentos críticos a tangibilizar",
+          "Definir formato y fidelidad adecuada por artefacto",
+          "Materializar piezas con foco en simpleza y claridad",
+          "Conectar cada pieza con la hipótesis que valida",
+          "Empaquetar kit operativo para el piloto"
+        ],
+        redFlags: [
+          "Invertir en diseño cosmético para pantallas irrelevantes.",
+          "Tangibilizar solo app olvidando punto de venta y aliados.",
+          "Entregar mockups sin vínculo con hipótesis ni comportamiento."
+        ],
+        qualityCriteria: [
+          "Comprensión inmediata en segundos por usuario y aliado.",
+          "Trazabilidad explícita Artefacto → Etapa Journey → Hipótesis."
+        ],
+        outputNext: "Alimenta Paso 8: Pilot Plan y ejecución en Etapa 5.",
+        defaultPayload: {
+          deliverableType: "artefactos-tangibles",
+          metadata: {
+            title: "Artefactos Tangibles: Kit Visual y Operativo MetroMUV Ruta",
+            subtitle: "Inventario de prototipos de flujo, señalética en estaciones y tablero de seguimiento para validación.",
+            frameworkStage: "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 7",
+            deliverable: "Artefactos Tangibles v1.0",
+            client: "MetroMUV",
+            horizon: "Kit Piloto Ola 1",
+            date: "Diciembre 2026",
+            owner: "OUTSIDE CO. · Non-linear thinkers"
+          },
+          tangibilizationOverview: {
+            tangibilizationGoal: "Hacer visible la propuesta de valor tanto en el teléfono del pasajero como en el mostrador del locatario de estación.",
+            fidelityStrategy: "Fidelidad media interactiva para flujos App + piezas POP impresas reales para cajas de locales piloto.",
+            principlesApplied: ["Valor en Moneda Conocida", "Fricción Cero en Caja"]
+          },
+          artifacts: [
+            {
+              artifactId: "ART-01",
+              name: "Módulo 'En Tu Estación' & Barra de Progreso en App MetroMUV",
+              artifactType: "Wireframe / Mockup Interactivo",
+              targetAudience: "Pasajero / Usuario MetroMUV",
+              linkedJourneyStage: "01 · Recarga Unificada & 04 · Recurrencia",
+              hypothesisTested: "H1 y H2",
+              keyElements: "Muestra locales adheridos en su estación habitual, cashback directo en pesos y progreso hacia bono semanal."
+            },
+            {
+              artifactId: "ART-02",
+              name: "Kit Señalética POP 'Paga con MetroMUV y Gana Saldo'",
+              artifactType: "Pieza Física / POP Punto de Venta",
+              targetAudience: "Pasajero en tránsito y Cajero locatario",
+              linkedJourneyStage: "02 · Trigger Contextual & 03 · Pago en Caja",
+              hypothesisTested: "H1",
+              keyElements: "Hablador de caja, sticker en POS y tótem en salida de torniquete con mensaje de devolución directa."
+            },
+            {
+              artifactId: "ART-03",
+              name: "One-Pager Comercial de Co-Financiamiento para Locatarios",
+              artifactType: "Diagrama Operativo / Comercial",
+              targetAudience: "Dueños y administradores de locales en estaciones",
+              linkedJourneyStage: "Arquitectura de Valor · Aliados",
+              hypothesisTested: "H3",
+              keyElements: "Explica en 1 página cómo el local atrae tráfico de pasajeros sin integración técnica compleja."
+            },
+            {
+              artifactId: "ART-04",
+              name: "Dashboard Semanal de Cohorte Piloto (Viaje → Compra → Float)",
+              artifactType: "Dashboard Conceptual",
+              targetAudience: "Comité Ejecutivo MetroMUV",
+              linkedJourneyStage: "Measurement Model",
+              hypothesisTested: "H1, H2 y H3",
+              keyElements: "Visualiza activación por estación, frecuencia de compra, recarga incremental y subsidio neto."
+            }
+          ]
+        }
+      },
+
+      "pilot-plan": {
+        id: "pilot-plan",
+        stageId: "stage-4",
+        code: "4.8",
+        title: "Pilot Plan",
+        version: "v1.0",
+        purpose: "Diseñar una estrategia de pilotaje controlada, acotada, ejecutable y medible para validar las hipótesis críticas en el mundo real antes de comprometer inversiones de escala.",
+        questionAnswered: "¿Qué vamos a validar, cómo lo validaremos en entorno controlado y qué criterios definirán escalar, ajustar, pausar o abandonar?",
+        guidingPrinciple: "El conocimiento perfecto no existe; reducir incertidumbre lo suficiente para tomar mejores decisiones.",
+        processSteps: [
+          "Priorizar hipótesis críticas a validar (H1–H3)",
+          "Delimitar alcance controlado (estaciones, cohorte, duración, grupo control)",
+          "Definir operación mínima viable aprovechando activos actuales",
+          "Instrumentar seguimiento semanal y métricas guardrail",
+          "Establecer matriz explícita de decisión de salida hacia Etapa 5"
+        ],
+        redFlags: [
+          "Piloto tan grande que equivale a un lanzamiento masivo sin aprendizaje.",
+          "Piloto sin hipótesis falsables ni umbrales previos de éxito.",
+          "Terminar el piloto sin una instancia formal de decisión."
+        ],
+        qualityCriteria: [
+          "Austeridad operativa y velocidad de aprendizaje.",
+          "Puente directo hacia el Validation & Learning Report de Etapa 5."
+        ],
+        outputNext: "Cierra Etapa 4 y habilita ejecución de Etapa 5: Validation & Learning Report.",
+        defaultPayload: {
+          deliverableType: "pilot-plan",
+          metadata: {
+            title: "Pilot Plan: Validación Ola 1 en Estaciones Ancla Metro",
+            subtitle: "Diseño de experimento controlado de 8 semanas para validar activación comercial, recurrencia y co-aporte.",
+            frameworkStage: "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 8",
+            deliverable: "Pilot Plan v1.0",
+            client: "MetroMUV",
+            horizon: "8 Semanas (2 Prep + 6 En Vivo)",
+            date: "Diciembre 2026",
+            owner: "OUTSIDE CO. · Non-linear thinkers"
+          },
+          pilotOverview: {
+            pilotObjective: "Validar con evidencia real si los usuarios de transporte MetroMUV adoptan el pago comercial en locales de estación bajo cashback automático y si el modelo es económicamente sostenible.",
+            controlledScope: "5 estaciones de Metro de alto flujo multimodal + 15 a 20 locales ancla (café, comida al paso, conveniencia, farmacia) + grupo de control de 5 estaciones equivalentes.",
+            leanExecutionLogic: "Sin desarrollo de integraciones en POS de terceros: identificación automática por Merchant ID Visa y abono batch diario en billetera MetroMUV.",
+            durationAndPhases: [
+              {
+                phaseCode: "FASE 0",
+                phaseName: "Alineación, Cierre Comercial & Setup Técnico",
+                duration: "Semanas 1 – 2 (2 semanas)",
+                focus: "Habilitación de comercios ancla, carga de Merchant IDs Visa en motor de reglas, producción/instalación de señalética POP en cajas y QA de abono batch.",
+                exitGate: "100% de locales piloto con POP instalado y prueba de transacción + abono verificada."
+              },
+              {
+                phaseCode: "FASE 1",
+                phaseName: "Soft Launch & Calibración de Fricción en Caja",
+                duration: "Semana 3 (1 semana)",
+                focus: "Activación controlada en 2 estaciones iniciales para observar tiempos en fila, comprensión del mensaje en caja y precisión de acreditación diaria.",
+                exitGate: "Tasa de reclamos < 2% y tiempos de atención sin desviación en hora punta."
+              },
+              {
+                phaseCode: "FASE 2",
+                phaseName: "Operación en Vivo Completa & Seguimiento por Cohorte",
+                duration: "Semanas 4 – 7 (4 semanas)",
+                focus: "Despliegue en las 5 estaciones piloto, activación de nudges contextuales post-validación y monitoreo semanal de 1ra compra, 2da compra y recarga.",
+                exitGate: "4 semanas completas de lectura conductual comparada contra grupo de control."
+              },
+              {
+                phaseCode: "FASE 3",
+                phaseName: "Corte de Evidencia, Liquidación & Comité de Decisión",
+                duration: "Semana 8 (1 semana)",
+                focus: "Cierre de co-financiamiento con locatarios, consolidación del Validation & Learning Report (Etapa 5) y veredicto ejecutivo (Escalar / Ajustar / Pausar).",
+                exitGate: "Decisión formal aprobada para expansión Ola 1 o ajuste de mecánica."
+              }
+            ]
+          },
+          launchTimeline: {
+            timeUnitLabel: "Semanas",
+            totalPeriods: 8,
+            periods: ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"],
+            tracks: [
+              {
+                stageName: "Fase 0 · Setup & Comercios",
+                owner: "Alianzas & Ops",
+                startPeriod: 1,
+                endPeriod: 2,
+                barTone: "lavender",
+                milestones: ["Cierre 15–20 locales (co-aporte >= 70%)", "Carga MIDs Visa + Kit POP + QA batch"]
+              },
+              {
+                stageName: "Fase 1 · Soft Launch",
+                owner: "Célula Piloto",
+                startPeriod: 3,
+                endPeriod: 3,
+                barTone: "lime",
+                milestones: ["Marcha blanca 2 estaciones ancla", "Validación fricción cero en caja (< 2% reclamos)"]
+              },
+              {
+                stageName: "Fase 2 · Operación en Vivo",
+                owner: "Growth & Data",
+                startPeriod: 4,
+                endPeriod: 7,
+                barTone: "ink",
+                milestones: ["Despliegue total 5 estaciones + nudges ruta", "Checkpoint S6: 2da compra & float vs. control"]
+              },
+              {
+                stageName: "Fase 3 · Evidencia & Decisión",
+                owner: "Sponsor & Outside",
+                startPeriod: 8,
+                endPeriod: 8,
+                barTone: "lime",
+                milestones: ["Validation & Learning Report (Etapa 5)", "Veredicto Comité: Escalar / Ajustar / Pausar"]
+              }
+            ]
+          },
+          decisionMatrix: {
+            operationalGuardrails: "Tope de subsidio neto MetroMUV durante las 6 semanas en vivo; si la fricción en caja supera 3% de reclamos, se ajusta comunicación de inmediato.",
+            exitScenarios: [
+              { decision: "ESCALAR (Ola 1 Completa + Preparar Ola 2)", condition: "Activación >= 18%, frecuencia >= 3.5 compras/mes y co-financiamiento comercio >= 70%." },
+              { decision: "ITERAR / AJUSTAR", condition: "Activación entre 10% y 17% o baja segunda compra: ajustar umbral de meta, categorías ancla o visibilidad POP antes de escalar." },
+              { decision: "PAUSAR / REPLANTEAR MECANISMO", condition: "Activación < 10% pese a alta comunicación: revisar atractivo de recompensa o fricción en recarga." }
+            ]
+          }
+        }
+      },
+
+      "solution-design-blueprint": {
+        id: "solution-design-blueprint",
+        stageId: "stage-4",
+        code: "4.MASTER",
+        title: "Solution Design Blueprint (Maestro Etapa 4)",
+        version: "v1.0",
+        purpose: "Integrar en un único plano maestro coherente todas las piezas de la Etapa 4 (Benchmark, Patrones, Design Principles, Solution Thesis, Arquitectura de Valor, Experience Blueprint, Capability Map, Measurement Model, Artefactos y Pilot Plan).",
+        questionAnswered: "¿Cuál es la arquitectura integral de la solución propuesta y por qué es ejecutable, medible y validable en el mundo real?",
+        guidingPrinciple: "La sofisticación aumenta hacia adentro; la simplicidad aumenta hacia afuera.",
+        processSteps: [
+          "Consolidar fundamentos estratégicos (Paso 0)",
+          "Integrar Tesis de Solución y Mecanismo Principal (Pasos 1–2)",
+          "Conectar Arquitectura de Valor y Experience Blueprint (Pasos 3–4)",
+          "Alinear Capability Map y Measurement Model (Pasos 5–6)",
+          "Cerrar con Artefactos Tangibles y Pilot Plan (Pasos 7–8)"
+        ],
+        redFlags: [
+          "Incoherencia entre los incentivos de la Arquitectura de Valor y las métricas del Measurement Model.",
+          "Solución más compleja que el problema original."
+        ],
+        qualityCriteria: [
+          "Coherencia end-to-end entre mandato, comportamiento, valor, experiencia y piloto."
+        ],
+        outputNext: "Cierra Etapa 4 y habilita Etapa 5: Validation & Learning Report.",
+        defaultPayload: {
+          deliverableType: "solution-design-blueprint",
+          metadata: {
+            title: "Solution Design Blueprint: Ecosistema de Lealtad MetroMUV",
+            subtitle: "Plano maestro integrador de Etapa 4: estrategia, mecanismo, intercambio de valor, experiencia, capacidades y piloto.",
+            frameworkStage: "ETAPA 4 · DISEÑO DE SOLUCIONES · BLUEPRINT MAESTRO",
+            deliverable: "Solution Design Blueprint v1.0",
+            client: "MetroMUV",
+            horizon: "Ola 1 (Estaciones) → Ola 2 (Urbano)",
+            date: "Diciembre 2026",
+            owner: "OUTSIDE CO. · Non-linear thinkers"
+          },
+          blueprintSummary: {
+            solutionThesis: "Convertir la validación diaria del pasaje en el disparador automático de compras cotidianas en estaciones de Metro (Ola 1) y comercios urbanos cercanos (Ola 2) mediante cashback directo en saldo MetroMUV.",
+            coreMechanism: "Viaja + Compra en Ruta = Saldo Directo (Loyalty contextual co-financiado).",
+            appliedPrinciples: ["Estación Primero, Ciudad Después", "Fricción Cero en Caja", "Valor en Moneda Conocida", "Recompensar la Repetición", "Beneficio Mutuo", "Aprender de Cada Interacción"],
+            valueExchangeSnapshot: "Pasajero obtiene ahorro real sin fricción → Comercios obtienen tráfico calificado → MetroMUV captura intercambio Visa, mayor float y retención.",
+            pilotLaunchScope: "8 semanas en 5 estaciones ancla con 15–20 locales cotidianos y co-financiamiento >= 70%."
+          }
+        }
+      },
+
+      /* ================= ETAPA 5 ================= */
+      "validation-learning-report": {
+        id: "validation-learning-report",
+        stageId: "stage-5",
+        code: "5.1",
+        title: "Validation & Learning Report",
+        version: "v1.0",
+        purpose: "Reducir la incertidumbre mediante la validación rigurosa de hipótesis, la observación de comportamientos reales, la medición de resultados y la formulación de una decisión explícita (Escalar, Ajustar, Pausar o Abandonar).",
+        questionAnswered: "¿Se validaron nuestras hipótesis, qué aprendimos con evidencia observable y qué decisión debemos tomar ahora?",
+        guidingPrinciple: "La evidencia es más valiosa que la convicción; los aprendizajes deben modificar o reforzar una decisión.",
+        processSteps: [
+          "Consolidar hipótesis evaluadas del piloto",
+          "Contrastar comportamientos observados vs. esperados",
+          "Contrastar resultados de negocio y métricas guardrail",
+          "Analizar desviaciones, hallazgos inesperados y patrones reutilizables",
+          "Formular veredicto explícito y hoja de ruta siguiente"
+        ],
+        redFlags: [
+          "Medir actividad superficial en lugar de comportamientos y valor.",
+          "Insistir en continuar cuando la evidencia refuta la hipótesis.",
+          "Documentar aprendizajes sin tomar una decisión explícita."
+        ],
+        qualityCriteria: [
+          "Honestidad intelectual basada en evidencia.",
+          "Decisión inequívoca: Escalar, Ajustar, Pausar o Abandonar."
+        ],
+        outputNext: "Cierra el ciclo Outside V2.2 y actualiza la Pattern Library y Knowledge Base de la firma.",
+        defaultPayload: {
+          deliverableType: "validation-learning-report",
+          metadata: {
+            title: "Validation & Learning Report: Piloto Ola 1 MetroMUV",
+            subtitle: "Evaluación de evidencia empírica, comportamiento observado y decisión de escalamiento.",
+            frameworkStage: "ETAPA 5 · VALIDACIÓN Y APRENDIZAJE",
+            deliverable: "Validation & Learning Report v1.0",
+            client: "MetroMUV",
+            horizon: "Cierre Piloto 6 Semanas En Vivo",
+            date: "Diciembre 2026",
+            owner: "OUTSIDE CO. · Non-linear thinkers"
+          },
+          validationOverview: {
+            pilotContext: "Ejecución controlada en 5 estaciones ancla con 18 locales cotidianos adheridos durante 6 semanas en vivo (cohorte: 42.000 validadores activos).",
+            overallVerdict: "ESCALAR OLA 1 + AJUSTAR REGLA DE SEGUNDA COMPRA",
+            executiveSynthesis: "La hipótesis de activación en estación superó la meta (21.4% vs. 18%), confirmando que el pasajero adopta el pago comercial cuando la recompensa es automática y en pesos. Se recomienda escalar a 25 estaciones ancla ajustando el gatillo de recurrencia semanal."
+          },
+          hypothesesResults: [
+            {
+              hypothesisId: "H1",
+              statement: ">= 18% de pasajeros habituales de estaciones ancla realiza compra POS con cashback directo.",
+              expectedThreshold: ">= 18.0%",
+              observedEvidence: "21.4% de activación comercial en 30 días (vs. 4.3% en estaciones de control).",
+              status: "Validada",
+              interpretation: "La proximidad física + señalética POP en caja + cashback directo elimina la barrera de cambio de tarjeta."
+            },
+            {
+              hypothesisId: "H2",
+              statement: "Bono por 3 compras eleva frecuencia a >= 3.5 compras/mes y recarga en +25%.",
+              expectedThreshold: ">= 3.5 compras/mes y +25% recarga",
+              observedEvidence: "Frecuencia alcanzó 3.1 compras/mes y recarga promedio subió +29% ($23.860).",
+              status: "Parcialmente Validada",
+              interpretation: "La recarga superó la meta, pero completar 3 compras en el mes exige un recordatorio intermedio en la semana 2."
+            },
+            {
+              hypothesisId: "H3",
+              statement: "Locatarios co-financian >= 70% del cashback.",
+              expectedThreshold: ">= 70%",
+              observedEvidence: "74% de co-financiamiento promedio alcanzado en los 18 locales.",
+              status: "Validada",
+              interpretation: "Los comercios de café y conveniencia valoraron el tráfico incremental trazable."
+            }
+          ],
+          learnings: {
+            whatWorked: ["Cashback automático sin cupones en caja", "Habladores POP visibles junto al POS", "Mensajes contextuales post-validación en hora punta mañana"],
+            whatDidNotWork: ["Notificaciones genéricas enviadas fuera de horario de viaje (baja apertura)"],
+            reusablePatternsForLibrary: ["Confirmado patrón 'Territorio Cautivo Estación Primero' como acelerador de adopción en medios de pago asociados a movilidad."]
+          },
+          recommendationAndNextSteps: {
+            decision: "Escalar Ola 1 a las top 25 estaciones comerciales de Metro e incorporar un recordatorio automático tras la primera compra para acelerar la segunda y tercera transacción.",
+            nextStepsRoadmap: [
+              "Semana 1–3: Incorporar 20 nuevas estaciones ancla manteniendo regla de co-aporte >= 70%.",
+              "Semana 4: Activar automatización de nudge tras 1ra compra en estación.",
+              "Semana 8: Abrir diseño comercial de Ola 2 (comercios urbanos a < 200m de estaciones de alto flujo)."
+            ]
+          }
+        }
+      },
+
+      "learning-library": {
+        id: "learning-library",
+        stageId: "stage-5",
+        code: "5.2",
+        title: "Learning Library (Biblioteca de Aprendizajes)",
+        version: "v1.0",
+        purpose: "Sistematizar y acumular los aprendizajes validados empíricamente durante los pilotos y despliegues —categorizados por la experiencia práctica de Outside Co.— para evitar repetir errores, nutrir la Pattern Library y acelerar decisiones futuras.",
+        questionAnswered: "¿Qué sabemos ahora con evidencia verificable que modifica o refuerza nuestras decisiones y puede reutilizarse en futuros proyectos?",
+        guidingPrinciple: "El conocimiento acumulado es más valioso que el aprendizaje aislado. Un aprendizaje solo existe cuando una conclusión obtenida por evidencia modifica o refuerza una decisión.",
+        processSteps: [
+          "Recolectar evidencias de KPIs candidatos provenientes del Measurement Model (Etapa 4)",
+          "Clasificar cada aprendizaje según las 6 categorías de experiencia Outside Co.",
+          "Contrastar hipótesis inicial vs. comportamiento real observado",
+          "Registrar la decisión que el aprendizaje modifica o refuerza",
+          "Promover aprendizajes recurrentes hacia la Pattern Library o Anti-Pattern Library"
+        ],
+        redFlags: [
+          "Documentar anécdotas u opiniones sin respaldo en KPIs o evidencia observable.",
+          "Registrar conclusiones descriptivas que no cambian ninguna decisión.",
+          "Dejar los aprendizajes encerrados en un proyecto sin abstraer su regla reutilizable.",
+          "Ignorar resultados negativos o hipótesis refutadas."
+        ],
+        qualityCriteria: [
+          "Cada aprendizaje está respaldado por KPIs observables de Etapa 4/5.",
+          "Explicita claramente qué decisión modifica o refuerza.",
+          "Clasificado en categorías accionables nacidas de la experiencia Outside."
+        ],
+        outputNext: "Retroalimenta directamente la Pattern Library (Etapa 4) y la Knowledge Base acumulativa de Outside Co.",
+        defaultPayload: {
+          deliverableType: "learning-library",
+          metadata: {
+            title: "Learning Library: Biblioteca de Aprendizajes Validados Outside Co.",
+            subtitle: "Categorías de aprendizaje basadas en la experiencia de Outside en lealtad, suscripciones, ecosistemas y pagos.",
+            frameworkStage: "ETAPA 5 · VALIDACIÓN Y APRENDIZAJE · KNOWLEDGE ASSET",
+            deliverable: "Learning Library v1.0",
+            client: "Outside Co. · Knowledge Base (Caso Piloto: MetroMUV)",
+            horizon: "Acumulativo Multi-Proyecto",
+            date: "Diciembre 2026",
+            owner: "OUTSIDE CO. · Non-linear thinkers"
+          },
+          libraryThesis: {
+            coreRule: "Los KPIs pre-diseñados del Measurement Model (Financieros, Comerciales, Gestión, Atención al Cliente y Retención) actúan como sensores de validación en Etapa 5; cuando revelan un patrón causal consistente, se consolidan en esta biblioteca.",
+            promotedToPatternLibraryCount: 4
+          },
+          learningCategories: [
+            {
+              categoryId: "CAT-APR-01",
+              categoryName: "01 · Adopción y Fricción de Acceso",
+              experienceOrigin: "Experiencia Outside en Club La Tercera, MACH/MetroMUV y apps de socios",
+              guidingInsight: "Cada paso adicional en caja o registro reduce drásticamente la conversión; la invisibilidad operativa (abono automático sin cupones) multiplica la adopción.",
+              candidateKpisUsed: ["KPI-ATC-01 (Tasa de Fricción en Caja)", "KPI-COM-01 (Tasa de Activación Comercial)", "KPI-ATC-02 (CES)"],
+              validatedLearnings: [
+                {
+                  learningId: "LRN-01",
+                  title: "El cashback automático sin cupones triplica la activación frente a códigos promocionales",
+                  evidence: "21.4% de activación con abono directo por Merchant ID vs. ~6% histórico en campañas con cupón manual.",
+                  decisionModified: "Prohibir mecánicas que exijan mostrar códigos o pedir descuentos al cajero en puntos de alto tránsito.",
+                  status: "Promovido a Pattern Library (PAT-02)"
+                }
+              ]
+            },
+            {
+              categoryId: "CAT-APR-02",
+              categoryName: "02 · Mecánica de Incentivos y Recurrencia",
+              experienceOrigin: "Experiencia Outside en suscripciones Copesa, Youtopia y fidelización transaccional",
+              guidingInsight: "La retención y el hábito se construyen entre la 1ra y la 3ra interacción; premiar golpes únicos atrae cazadores de ofertas sin permanencia.",
+              candidateKpisUsed: ["KPI-RET-01 (Tasa de Segunda Compra)", "KPI-RET-02 (Frecuencia Mensual)", "KPI-RET-03 (Retención Cohorte)"],
+              validatedLearnings: [
+                {
+                  learningId: "LRN-02",
+                  title: "El nudge contextual dentro de las 48h posteriores a la 1ra compra acelera la 2da transacción",
+                  evidence: "Usuarios que reciben recordatorio de progreso en su horario habitual de viaje alcanzan 3.5 compras/mes vs. 2.6 sin nudge.",
+                  decisionModified: "Incorporar automatización de seguimiento tras primera compra como regla estándar en Etapa 4.",
+                  status: "Validado en Piloto"
+                }
+              ]
+            },
+            {
+              categoryId: "CAT-APR-03",
+              categoryName: "03 · Economía Unitaria y Co-Financiamiento",
+              experienceOrigin: "Experiencia Outside en alianzas comerciales, medios y medios de pago",
+              guidingInsight: "Un programa subsidiado 100% por el emisor es frágil; cuando se demuestra tráfico incremental trazable, los comercios co-financian >70% del beneficio.",
+              candidateKpisUsed: ["KPI-FIN-01 (Margen Neto por Usuario)", "KPI-FIN-02 (Ratio Co-Financiamiento)", "KPI-FIN-04 (Incremento Float)"],
+              validatedLearnings: [
+                {
+                  learningId: "LRN-03",
+                  title: "Locatarios de alta rotación (café/conveniencia) aceptan co-financiar >=70% si no hay integración POS",
+                  evidence: "74% de co-aporte promedio logrado en piloto operando por Merchant ID y reporte quincenal.",
+                  decisionModified: "Exigir piso mínimo de 70% co-funding comercial para habilitar expansión de Ola 1 y Ola 2.",
+                  status: "Promovido a Design Principles"
+                }
+              ]
+            },
+            {
+              categoryId: "CAT-APR-04",
+              categoryName: "04 · Operación, Aliados y Punto de Venta",
+              experienceOrigin: "Experiencia Outside en despliegue territorial y retail",
+              guidingInsight: "La mejor propuesta digital fracasa si el punto de venta físico no tiene señalética clara o si la liquidación con el aliado es lenta.",
+              candidateKpisUsed: ["KPI-GES-01 (Time-to-Live Aliado)", "KPI-GES-02 (Precisión Acreditación)", "KPI-COM-03 (Adhesión Comercios)"],
+              validatedLearnings: [
+                {
+                  learningId: "LRN-04",
+                  title: "La señalética POP en caja junto al POS explica más del 40% de las primeras pruebas espontáneas",
+                  evidence: "Locales con hablador POP visible registraron 1.8x más transacciones que locales solo listados en la app.",
+                  decisionModified: "Condicionar el alta en vivo de cualquier local aliado a la instalación verificada del kit POP.",
+                  status: "Validado en Piloto"
+                }
+              ]
+            },
+            {
+              categoryId: "CAT-APR-05",
+              categoryName: "05 · Comportamiento Real vs. Declarado",
+              experienceOrigin: "Principio Outside: Los comportamientos explican los resultados",
+              guidingInsight: "Lo que los usuarios dicen en encuestas suele diferir de lo que hacen bajo restricción de tiempo o saldo; la señal transaccional manda.",
+              candidateKpisUsed: ["KPI-ATC-04 (Comprensión Propuesta)", "KPI-FIN-04 (Saldo Cargado)", "KPI-RET-04 (Reactivación)"],
+              validatedLearnings: [
+                {
+                  learningId: "LRN-05",
+                  title: "El temor a quedarse sin saldo de pasaje frena el gasto comercial más que el monto del descuento",
+                  evidence: "Al visualizar el 'saldo protegido de viaje' y recarga rápida, el ticket de carga subió +29% sin aumentar el % de cashback.",
+                  decisionModified: "Priorizar transparencia de saldo de viaje antes de subir agresividad de descuentos.",
+                  status: "Promovido a Pattern Library"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    };
+
+    const CLIENT_CONTEXT_PRESETS = {
+      metromuv: {
+        client: "MetroMUV (Metro Emisora de Medios de Pago S.A.)",
+        industry: "Medios de Pago Prepago & Movilidad Urbana (Chile)",
+        horizon: "Ola 1 (Red Estaciones Metro) → Ola 2 (Comercio Urbano)",
+        sponsor: "Gerencia Comercial & Producto MetroMUV",
+        challenge: "MetroMUV permite validar el pasaje de Metro/Red y pagar en cualquier comercio Visa/QR (similar a Mercado Pago, Tenpo, MACH). Busca crear un programa de lealtad en los comercios de las estaciones de Metro para generar tráfico y uso de la tarjeta, y luego expandirse a comercios fuera de la red.",
+        environment: "Activos: millones de validaciones diarias de transporte, app MetroMUV, red de locatarios en estaciones. Competidores: Mercado Pago, Tenpo, MACH (Chile) y referentes globales Octopus Card y Suica + JRE POINT. Restricción: fricción cero en caja y co-financiamiento comercial."
+      },
+      cduc: {
+        client: "Club Deportivo Universidad Católica (CDUC)",
+        industry: "Clubes Deportivos, Sociales y Bienestar Familiar",
+        horizon: "Estrategia 2035",
+        sponsor: "Directorio y Gerencia General CDUC",
+        challenge: "Evolucionar desde un club deportivo de liderazgo consolidado hacia una comunidad familiar activa con mayor sentido de pertenencia, recurrencia y LTV familiar.",
+        environment: "Activos: fuerte identidad UC, ramas deportivas, infraestructura y familias socias. Competencia: tiempo libre familiar, clubes de colonia (CUBA, Regatas Lima, Pinheiros) y clubes de bienestar (David Lloyd, Life Time)."
+      }
+    };
+
+    // Application State
+    let selectedStageId = "stage-4";
+    let selectedDeliverableId = "benchmark-report";
+    let activeTab = "context";
+    let currentJsonData = JSON.parse(JSON.stringify(DELIVERABLE_CATALOG["benchmark-report"].defaultPayload));
+    let clientContext = JSON.parse(JSON.stringify(CLIENT_CONTEXT_PRESETS.metromuv));
+
+    // DOM Elements
+    const stageSelect = document.getElementById("stage-select");
+    const deliverableSelect = document.getElementById("deliverable-select");
+    const documentRoot = document.getElementById("document-root");
+    const qualityGateSection = document.getElementById("quality-gate-section");
+    const printMetaRight = document.getElementById("print-meta-right");
+
+    const openBuilderBtn = document.getElementById("open-builder-btn");
+    const closeBuilderBtn = document.getElementById("close-builder-btn");
+    const builderBackdrop = document.getElementById("builder-backdrop");
+    const builderDrawer = document.getElementById("builder-drawer");
+    const printBtn = document.getElementById("print-btn");
+
+    const ctxClient = document.getElementById("ctx-client");
+    const ctxIndustry = document.getElementById("ctx-industry");
+    const ctxHorizon = document.getElementById("ctx-horizon");
+    const ctxSponsor = document.getElementById("ctx-sponsor");
+    const ctxChallenge = document.getElementById("ctx-challenge");
+    const ctxEnvironment = document.getElementById("ctx-environment");
+    const aiPromptPreview = document.getElementById("ai-prompt-preview");
+    const promptTargetBadge = document.getElementById("prompt-target-badge");
+
+    const jsonEditorBox = document.getElementById("json-editor-box");
+    const jsonErrorAlert = document.getElementById("json-error-alert");
+    const specViewerRoot = document.getElementById("spec-viewer-root");
+    const toastBanner = document.getElementById("toast-banner");
+    const toastText = document.getElementById("toast-text");
+
+    function escapeHtml(val) {
+      if (val === null || val === undefined) return "";
+      return String(val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toastBanner.classList.remove("hidden");
+      toastBanner.classList.add("flex");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBanner.classList.add("hidden");
+        toastBanner.classList.remove("flex");
+      }, 3200);
+    }
+
+    function getDeliverablesForStage(stageId) {
+      return Object.values(DELIVERABLE_CATALOG).filter((d) => d.stageId === stageId);
+    }
+
+    function populateSelectors() {
+      stageSelect.innerHTML = OUTSIDE_STAGES.map(
+        (s) => `<option value="${s.id}" ${s.id === selectedStageId ? "selected" : ""}>${escapeHtml(s.code)} · ${escapeHtml(s.name)}</option>`
+      ).join("");
+
+      const stageDeliverables = getDeliverablesForStage(selectedStageId);
+      if (!stageDeliverables.some((d) => d.id === selectedDeliverableId)) {
+        selectedDeliverableId = stageDeliverables[0].id;
+      }
+
+      deliverableSelect.innerHTML = stageDeliverables
+        .map(
+          (d) => `<option value="${d.id}" ${d.id === selectedDeliverableId ? "selected" : ""}>${escapeHtml(d.code)} · ${escapeHtml(d.title)}</option>`
+        )
+        .join("");
+    }
+
+    function selectDeliverable(delivId) {
+      const spec = DELIVERABLE_CATALOG[delivId];
+      if (!spec) return;
+      selectedDeliverableId = spec.id;
+      selectedStageId = spec.stageId;
+      currentJsonData = JSON.parse(JSON.stringify(spec.defaultPayload));
+      applyClientContextToCurrentJson(false);
+      populateSelectors();
+      syncDrawerInputs();
+      renderFullPage();
+    }
+
+    function applyClientContextToCurrentJson(notify = true) {
+      if (!currentJsonData.metadata) currentJsonData.metadata = {};
+      currentJsonData.metadata.client = clientContext.client;
+      currentJsonData.metadata.horizon = clientContext.horizon;
+      const spec = DELIVERABLE_CATALOG[selectedDeliverableId];
+      if (spec) {
+        currentJsonData.metadata.title = `${spec.title}: ${clientContext.client}`;
+      }
+      if (notify) {
+        syncDrawerInputs();
+        renderFullPage();
+        showToast("Contexto del cliente actualizado en el documento.");
+      }
+    }
+
+    function syncDrawerInputs() {
+      ctxClient.value = clientContext.client || "";
+      ctxIndustry.value = clientContext.industry || "";
+      ctxHorizon.value = clientContext.horizon || "";
+      ctxSponsor.value = clientContext.sponsor || "";
+      ctxChallenge.value = clientContext.challenge || "";
+      ctxEnvironment.value = clientContext.environment || "";
+      jsonEditorBox.value = JSON.stringify(currentJsonData, null, 2);
+      updateAiPromptPreview();
+      renderSpecViewer();
+    }
+
+    function updateAiPromptPreview() {
+      const spec = DELIVERABLE_CATALOG[selectedDeliverableId];
+      const stage = OUTSIDE_STAGES.find((s) => s.id === selectedStageId);
+      promptTargetBadge.textContent = `${stage.code} · ${spec.title}`;
+
+      const promptText = `ACTÚA COMO CONSULTOR PRINCIPAL DE OUTSIDE CO. (Non-linear thinkers · Framework V2.2).
+Genera exclusivamente un objeto JSON válido para el entregable "${spec.title} (${spec.version})" correspondiente a "${stage.code}: ${stage.name}".
+
+REGLAS METODOLÓGICAS OBLIGATORIAS:
+- Propósito: ${spec.purpose}
+- Pregunta que responde: ${spec.questionAnswered}
+- Principio rector: ${spec.guidingPrinciple}
+- Evitar Red Flags: ${spec.redFlags.join(" | ")}
+
+CONTEXTO DEL CLIENTE Y ENTORNO (CRM):
+- Cliente: ${clientContext.client}
+- Industria / Entorno: ${clientContext.industry}
+- Horizonte / Alcance: ${clientContext.horizon}
+- Mandante / Patrocinador: ${clientContext.sponsor}
+- Solicitud / Desafío: ${clientContext.challenge}
+- Activos, Competidores y Restricciones: ${clientContext.environment}
+
+ESQUEMA JSON REQUERIDO (mantener exactamente estas claves):
+${JSON.stringify(spec.defaultPayload, null, 2)}`;
+
+      aiPromptPreview.textContent = promptText;
+    }
+
+    function renderSpecViewer() {
+      const spec = DELIVERABLE_CATALOG[selectedDeliverableId];
+      const stage = OUTSIDE_STAGES.find((s) => s.id === selectedStageId);
+      specViewerRoot.innerHTML = `
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-outside-lime text-outside-ink font-bold text-[11px]">${escapeHtml(stage.code)} · ${escapeHtml(stage.name)}</span>
+            <span class="text-white/60 text-[11px]">${escapeHtml(spec.version)}</span>
+          </div>
+          <h3 class="font-display font-bold text-base text-white">${escapeHtml(spec.title)}</h3>
+          <p class="text-white/80 leading-relaxed"><strong class="text-outside-lavender">Propósito:</strong> ${escapeHtml(spec.purpose)}</p>
+          <p class="text-white/80 leading-relaxed"><strong class="text-outside-lavender">Pregunta que responde:</strong> ${escapeHtml(spec.questionAnswered)}</p>
+          <p class="text-white/80 leading-relaxed"><strong class="text-outside-lime">Principio Rector:</strong> ${escapeHtml(spec.guidingPrinciple)}</p>
+          <div>
+            <div class="font-bold text-outside-lavender mb-1">Proceso de Construcción:</div>
+            <ol class="list-decimal list-inside space-y-1 text-white/80">
+              ${spec.processSteps.map((st) => `<li>${escapeHtml(st)}</li>`).join("")}
+            </ol>
+          </div>
+          <div class="pt-2 border-t border-white/10 text-white/75">
+            <strong class="text-outside-lime">Salida / Siguiente Paso:</strong> ${escapeHtml(spec.outputNext)}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       UNIVERSAL RECURSIVE & SPECIALIZED RENDERER FOR ANY OUTSIDE DELIVERABLE
+       ===================================================================== */
+    const HUMAN_LABELS = {
+      metadata: "Metadata del Entregable",
+      initialRequest: "01 · Solicitud Inicial & Contexto",
+      expectedOutcome: "02 · Resultado Esperado & Brecha del Problema",
+      successDefinition: "03 · Definición de Éxito & Restricciones",
+      sponsorMap: "04 · Mandante & Mapa de Patrocinio",
+      assumptionsAndRisks: "05 · Supuestos & Riesgos de Alineación",
+      discoveryAnchor: "01 · Anclaje al Mandato",
+      valueSources: "02 · Fuentes de Valor Existentes",
+      assetsAndCapabilities: "03 · Mapa de Activos y Capacidades",
+      behavioralMap: "04 · Mapa Conductual (Impulsores vs. Limitantes)",
+      knowledgeGaps: "05 · Brechas de Conocimiento",
+      valueOpportunities: "06 · Registro de Oportunidades de Valor",
+      prioritizationAnchor: "01 · Tesis de Priorización",
+      opportunityEvaluations: "02 · Matriz de Evaluación de Oportunidades",
+      scenarios: "03 · Escenarios Estratégicos Comparables",
+      recommendationAndRisks: "04 · Recomendación Explícita & Riesgos",
+      benchmarkQuestion: "01 · Benchmark Question",
+      guidingPrinciple: "Principio Rector",
+      caseProfiles: "02 · Case Profiles (Análisis Comparativo)",
+      positioningMap: "03 · Mapa de Posicionamiento Competitivo",
+      antiPatterns: "04 · Anti-Pattern Library (Qué Evitar)",
+      designInputs: "05 · Design Inputs (Puente a Etapa 4)",
+      libraryOverview: "01 · Taxonomía de la Biblioteca",
+      patterns: "02 · Catálogo de Patrones Reutilizables",
+      principlesOverview: "01 · Carta de Principios & Prueba de Eliminación",
+      principles: "02 · Reglas Explícitas de Diseño (Design Principles)",
+      solutionThesis: "01 · Solution Thesis (Tesis de Solución)",
+      coreMechanism: "02 · Mecanismo Principal",
+      deploymentWaves: "03 · Olas de Despliegue Progresivo",
+      architectureThesis: "01 · Lógica Central y Sostenibilidad",
+      actors: "02 · Actores del Sistema (Entrega ↔ Recepción)",
+      valueFlows: "03 · Flujos de Circulación de Valor",
+      experienceOverview: "01 · Promesa de Experiencia & Principios",
+      journeyStages: "02 · Journey Stages (Antes · Durante · Después)",
+      criticalMoments: "03 · Momentos Críticos & Mitigación de Fricción",
+      capabilityOverview: "01 · Diagnóstico & Apalancamiento de Activos",
+      capabilityDomains: "02 · Matriz de Capacidades por Dominio",
+      measurementOverview: "01 · Cadena Causal Comportamiento → Resultado",
+      hypothesesRegister: "02 · Registro de Hipótesis Falsables",
+      kpiTree: "03 · Arquitectura de KPIs del Proyecto (5 Categorías)",
+      preDesignedKpiLibrary: "04 · Catálogo Pre-Diseñado de KPIs (Candidatos a Biblioteca Etapa 5)",
+      tangibilizationOverview: "01 · Estrategia de Tangibilización",
+      artifacts: "02 · Inventario de Artefactos Tangibles",
+      pilotOverview: "01 · Alcance Controlado, Operación Liviana y Fases",
+      launchTimeline: "02 · Timeline de Hitos para el Lanzamiento del Piloto",
+      decisionMatrix: "03 · Guardrails y Matriz de Decisión de Salida",
+      blueprintSummary: "01 · Síntesis del Solution Design Blueprint",
+      operationalGuardrails: "Guardrails Operativos",
+      phaseCode: "Fase",
+      phaseName: "Nombre de la Fase",
+      duration: "Duración",
+      focus: "Foco Operativo",
+      exitGate: "Criterio de Avance (Gate)"
+    };
+
+    const FIELD_LABELS = {
+      clientVerbatimRequest: "Solicitud Textual del Cliente",
+      triggerContext: "Contexto y Urgencia",
+      preconceivedSolutionAlert: "Alerta de Solución Preconcebida",
+      currentSituation: "Situación Actual",
+      desiredSituation: "Situación Deseada",
+      problemGapSynthesis: "Brecha del Problema",
+      decisionToEnable: "Decisión a Habilitar",
+      successStatement: "Declaración de Éxito",
+      keyIndicators: "Indicadores Clave",
+      timeHorizon: "Horizonte Temporal",
+      knownConstraints: "Restricciones Conocidas",
+      executiveSponsor: "Mandante Ejecutivo",
+      operationalOwner: "Responsable Operativo",
+      keyStakeholders: "Actores Clave",
+      whatWeDesign: "Qué Vamos a Diseñar",
+      problemSolved: "Problema que Resuelve",
+      valueCaptured: "Valor Capturado por Actor",
+      targetBehavior: "Comportamiento Objetivo",
+      expectedOutcome: "Resultado Esperado",
+      mechanismType: "Tipología de Mecanismo",
+      mechanismName: "Nombre del Mecanismo",
+      howItWorks: "Cómo Funciona",
+      whyThisMechanism: "Por Qué Este Mecanismo",
+      coreLogic: "Lógica Central",
+      sustainabilityModel: "Modelo de Sostenibilidad",
+      northStarOutcome: "Resultado Estrella (North Star)",
+      behaviorToOutcomeChain: "Cadena Comportamiento → Resultado",
+      instrumentationPrinciple: "Principio de Instrumentación",
+      pilotObjective: "Objetivo del Piloto",
+      controlledScope: "Alcance Controlado",
+      durationAndPhases: "Duración y Fases",
+      leanExecutionLogic: "Operación Mínima Viable",
+      operationalGuardrails: "Guardrails Operativos"
+    };
+
+    function formatKeyLabel(key) {
+      return (
+        HUMAN_LABELS[key] ||
+        FIELD_LABELS[key] ||
+        key
+          .replace(/([A-Z])/g, " $1")
+          .replace(/[_-]/g, " ")
+          .replace(/^./, (s) => s.toUpperCase())
+      );
+    }
+
+    function renderPositioningMapBlock(pm) {
+      if (!pm || !Array.isArray(pm.nodes) || pm.nodes.length === 0) return "";
+      const xLeft = pm.xAxis?.left || "IZQUIERDA";
+      const xRight = pm.xAxis?.right || "DERECHA";
+      const yTop = pm.yAxis?.top || "SUPERIOR";
+      const yBottom = pm.yAxis?.bottom || "INFERIOR";
+
+      const nodesHtml = pm.nodes
+        .map((node) => {
+          const leftPct = Math.max(10, Math.min(90, Number(node.x) || 50));
+          const topPct = Math.max(12, Math.min(88, Number(node.y) || 50));
+          const isClient = Boolean(node.isClient);
+          const pillStyle = isClient
+            ? "bg-outside-ink text-outside-lime border-2 border-outside-lime ring-4 ring-outside-lime/45 z-20 px-3.5 py-1.5 text-xs sm:text-sm font-display font-extrabold shadow-md"
+            : "bg-white text-outside-ink border border-outside-border z-10 px-3 py-1 text-[11px] sm:text-xs font-semibold shadow-2xs";
+
+          return `
+            <div style="left:${leftPct}%; top:${topPct}%;" class="absolute -translate-x-1/2 -translate-y-1/2 select-none">
+              <span class="badge-print inline-flex items-center gap-1.5 rounded-full whitespace-nowrap ${pillStyle}">
+                <span>${escapeHtml(node.name || "")}</span>
+                ${
+                  isClient
+                    ? `<span class="ml-1 px-2 py-0.5 rounded-full bg-outside-lime text-outside-ink text-[9px] font-extrabold uppercase tracking-wider">${escapeHtml(node.clientBadge || "Cliente")}</span>`
+                    : ""
+                }
+              </span>
+            </div>`;
+        })
+        .join("");
+
+      return `
+        <section class="print-break-inside-avoid space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-outside-muted">Matriz Perceptual</span>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-outside-ink">${escapeHtml(pm.title || "Mapa de Posicionamiento Competitivo")}</h2>
+              ${pm.subtitle ? `<p class="text-sm text-outside-muted mt-0.5">${escapeHtml(pm.subtitle)}</p>` : ""}
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="badge-print px-3 py-1 rounded-full bg-outside-ink text-outside-lime font-bold">Cliente Destacado</span>
+              <span class="px-3 py-1 rounded-full bg-outside-alabaster text-outside-ink border border-outside-border">Competidores</span>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-white border border-outside-border p-4 sm:p-6 shadow-editorial">
+            <div class="flex justify-center mb-2">
+              <span class="badge-print px-3.5 py-1 rounded-full bg-outside-ink text-outside-canvas text-[11px] font-bold">↑ ${escapeHtml(yTop)}</span>
+            </div>
+            <div class="flex flex-col lg:flex-row items-center gap-3">
+              <div class="lg:w-36 text-center lg:text-right order-2 lg:order-1">
+                <span class="badge-print inline-block px-3 py-1 rounded-xl bg-outside-alabaster border border-outside-border text-[11px] font-bold text-outside-ink">← ${escapeHtml(xLeft)}</span>
+              </div>
+              <div class="relative flex-1 w-full h-[340px] sm:h-[390px] rounded-2xl bg-outside-canvas border border-outside-border overflow-hidden order-1 lg:order-2">
+                <div class="grid grid-cols-2 grid-rows-2 w-full h-full pointer-events-none">
+                  <div class="bg-outside-stone/35 border-r border-b border-outside-ink/20 border-dashed p-3"><span class="text-[10px] font-semibold uppercase text-outside-muted/70">Q2</span></div>
+                  <div class="bg-outside-lavender/12 border-b border-outside-ink/20 border-dashed p-3 text-right"><span class="text-[10px] font-semibold uppercase text-outside-muted/70">Q1</span></div>
+                  <div class="bg-outside-alabaster/25 border-r border-outside-ink/20 border-dashed p-3 flex items-end"><span class="text-[10px] font-semibold uppercase text-outside-muted/70">Q3</span></div>
+                  <div class="bg-outside-stone/25 p-3 flex items-end justify-end"><span class="text-[10px] font-semibold uppercase text-outside-muted/70">Q4</span></div>
+                </div>
+                <div class="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-outside-ink/35"></div>
+                <div class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1.5px] bg-outside-ink/35"></div>
+                ${nodesHtml}
+              </div>
+              <div class="lg:w-36 text-center lg:text-left order-3">
+                <span class="badge-print inline-block px-3 py-1 rounded-xl bg-outside-alabaster border border-outside-border text-[11px] font-bold text-outside-ink">${escapeHtml(xRight)} →</span>
+              </div>
+            </div>
+            <div class="flex justify-center mt-2">
+              <span class="badge-print px-3.5 py-1 rounded-full bg-outside-ink text-outside-canvas text-[11px] font-bold">↓ ${escapeHtml(yBottom)}</span>
+            </div>
+            ${
+              pm.footerNote
+                ? `<div class="mt-5 pt-4 border-t border-outside-border rounded-2xl bg-outside-stone/80 p-4">
+                    <span class="badge-print inline-block px-2.5 py-0.5 rounded bg-outside-lavender text-outside-ink text-[10px] font-bold uppercase tracking-wider mb-1.5">Nota al pie del gráfico</span>
+                    <p class="text-xs sm:text-sm text-outside-ink leading-relaxed">${escapeHtml(pm.footerNote)}</p>
+                  </div>`
+                : ""
+            }
+          </div>
+        </section>`;
+    }
+
+    function renderValueObject(val) {
+      if (val === null || val === undefined) return "";
+      if (typeof val === "string" || typeof val === "number" || typeof val === "boolean") {
+        return `<p class="text-xs sm:text-sm text-outside-ink/90 leading-relaxed">${escapeHtml(val)}</p>`;
+      }
+      if (Array.isArray(val)) {
+        if (val.length === 0) return "";
+        if (typeof val[0] === "string") {
+          return `
+            <ul class="space-y-1.5 list-disc list-inside text-xs sm:text-sm text-outside-ink/90">
+              ${val.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+            </ul>`;
+        }
+        return `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${val
+              .map((obj, idx) => {
+                const entries = Object.entries(obj || {});
+                const titleEntry =
+                  entries.find(([k]) =>
+                    ["name", "title", "stageName", "hypothesisId", "principleId", "patternId", "artifactId", "reference", "kpiName", "decision", "wave", "momentName", "domainName", "category", "categoryName", "learningId"].includes(k)
+                  ) || entries[0];
+                const badgeEntry = entries.find(([k]) =>
+                  ["kpiCategory", "causalRole", "status", "priority", "phase", "evidenceLevel", "segment", "artifactType", "originType", "severity", "valueType"].includes(k)
+                );
+
+                return `
+                  <article class="print-break-inside-avoid rounded-2xl bg-white border border-outside-border p-4 sm:p-5 shadow-editorial space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <h4 class="font-display font-bold text-sm sm:text-base text-outside-ink leading-snug">
+                        ${escapeHtml(titleEntry ? titleEntry[1] : `Elemento ${idx + 1}`)}
+                      </h4>
+                      ${
+                        badgeEntry
+                          ? `<span class="badge-print shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-outside-lime/70 text-outside-ink border border-outside-ink/15">
+                              ${escapeHtml(badgeEntry[1])}
+                            </span>`
+                          : ""
+                      }
+                    </div>
+                    <div class="space-y-2 pt-1 border-t border-outside-border/60">
+                      ${entries
+                        .filter(([k]) => k !== titleEntry?.[0] && k !== badgeEntry?.[0])
+                        .map(([k, v]) => {
+                          if (Array.isArray(v)) {
+                            if (v.length > 0 && typeof v[0] === "object") {
+                              return `<div><div class="text-[11px] font-bold uppercase tracking-wider text-outside-muted mb-1">${escapeHtml(formatKeyLabel(k))}</div>${renderValueObject(v)}</div>`;
+                            }
+                            return `
+                              <div class="text-xs">
+                                <span class="font-bold text-outside-ink">${escapeHtml(formatKeyLabel(k))}:</span>
+                                <span class="text-outside-ink/85"> ${escapeHtml(v.join(" · "))}</span>
+                              </div>`;
+                          }
+                          if (typeof v === "object" && v !== null) {
+                            return `<div class="rounded-xl bg-outside-stone/70 p-2.5 text-xs"><strong class="text-outside-ink block mb-1">${escapeHtml(formatKeyLabel(k))}</strong>${renderValueObject(v)}</div>`;
+                          }
+                          return `
+                            <div class="text-xs leading-relaxed">
+                              <span class="font-bold text-outside-ink">${escapeHtml(formatKeyLabel(k))}:</span>
+                              <span class="text-outside-ink/85"> ${escapeHtml(v)}</span>
+                            </div>`;
+                        })
+                        .join("")}
+                    </div>
+                  </article>`;
+              })
+              .join("")}
+          </div>`;
+      }
+      if (typeof val === "object") {
+        const entries = Object.entries(val || {});
+        if (entries.length === 0) return "";
+        return `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${entries
+              .map(([k, v]) => {
+                if (Array.isArray(v)) {
+                  return `
+                    <div class="print-break-inside-avoid rounded-2xl bg-white border border-outside-border p-4 sm:p-5 shadow-editorial space-y-2 md:col-span-2">
+                      <div class="text-xs font-bold uppercase tracking-wider text-outside-muted">${escapeHtml(formatKeyLabel(k))}</div>
+                      ${renderValueObject(v)}
+                    </div>`;
+                }
+                if (typeof v === "object" && v !== null) {
+                  return `
+                    <div class="print-break-inside-avoid rounded-2xl bg-white border border-outside-border p-4 sm:p-5 shadow-editorial space-y-2 md:col-span-2">
+                      <div class="text-xs font-bold uppercase tracking-wider text-outside-muted">${escapeHtml(formatKeyLabel(k))}</div>
+                      ${renderValueObject(v)}
+                    </div>`;
+                }
+                return `
+                  <div class="print-break-inside-avoid rounded-2xl bg-white border border-outside-border p-4 sm:p-5 shadow-editorial space-y-1.5">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-outside-muted">${escapeHtml(formatKeyLabel(k))}</div>
+                    <p class="text-xs sm:text-sm text-outside-ink leading-relaxed">${escapeHtml(v)}</p>
+                  </div>`;
+              })
+              .join("")}
+          </div>`;
+      }
+      return "";
+    }
+
+    function renderCapabilityRadialMap(domains) {
+      if (!Array.isArray(domains) || domains.length === 0) return "";
+
+      const count = domains.length;
+      const size = 340;
+      const cx = size / 2;
+      const cy = size / 2;
+      const maxRadius = 104;
+      const rings = [25, 50, 75, 100];
+
+      const getPoint = (index, pct) => {
+        const angle = -Math.PI / 2 + (index * 2 * Math.PI) / count;
+        const r = (pct / 100) * maxRadius;
+        return {
+          x: cx + r * Math.cos(angle),
+          y: cy + r * Math.sin(angle),
+          angle
+        };
+      };
+
+      const ringsSvg = rings
+        .map((ringPct) => {
+          const pts = domains
+            .map((_, idx) => {
+              const p = getPoint(idx, ringPct);
+              return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+            })
+            .join(" ");
+          const labelPt = getPoint(0, ringPct);
+          return `
+            <polygon
+              points="${pts}"
+              fill="none"
+              stroke="#D8D4DE"
+              stroke-width="1"
+              stroke-dasharray="${ringPct === 100 ? "none" : "3 3"}"
+            />
+            <text
+              x="${(labelPt.x + 5).toFixed(1)}"
+              y="${(labelPt.y - 3).toFixed(1)}"
+              fill="#5A546E"
+              font-size="9"
+              font-weight="600"
+            >${ringPct}%</text>
+          `;
+        })
+        .join("");
+
+      const axesSvg = domains
+        .map((d, idx) => {
+          const outer = getPoint(idx, 100);
+          const labelPos = getPoint(idx, 124);
+          const cos = Math.cos(outer.angle);
+          const textAnchor = Math.abs(cos) < 0.2 ? "middle" : cos > 0 ? "start" : "end";
+          const rawName = String(d.domainName || "");
+          const shortLines = rawName.includes("&")
+            ? rawName.split("&").map((part, pIdx) => (pIdx === 0 ? `${part.trim()} &` : part.trim()))
+            : [rawName];
+
+          return `
+            <line
+              x1="${cx}"
+              y1="${cy}"
+              x2="${outer.x.toFixed(1)}"
+              y2="${outer.y.toFixed(1)}"
+              stroke="#D8D4DE"
+              stroke-width="1"
+            />
+            <text
+              x="${labelPos.x.toFixed(1)}"
+              y="${labelPos.y.toFixed(1)}"
+              text-anchor="${textAnchor}"
+              fill="#201C2D"
+              font-size="10.5"
+              font-weight="700"
+            >
+              ${shortLines
+                .map(
+                  (line, lineIdx) =>
+                    `<tspan x="${labelPos.x.toFixed(1)}" dy="${lineIdx === 0 ? "0" : "12"}">${escapeHtml(line)}</tspan>`
+                )
+                .join("")}
+            </text>
+          `;
+        })
+        .join("");
+
+      const dataPoints = domains.map((d, idx) => {
+        const score = Math.max(0, Math.min(100, Number(d.readinessScore) || 0));
+        return { ...getPoint(idx, score), score, name: d.domainName || "" };
+      });
+
+      const polygonPoints = dataPoints.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+
+      const nodesSvg = dataPoints
+        .map(
+          (p) => `
+            <circle
+              cx="${p.x.toFixed(1)}"
+              cy="${p.y.toFixed(1)}"
+              r="5.5"
+              fill="#E4F497"
+              stroke="#201C2D"
+              stroke-width="2"
+            />
+          `
+        )
+        .join("");
+
+      return `
+        <div class="print-break-inside-avoid rounded-3xl bg-white border border-outside-border p-5 sm:p-6 shadow-editorial space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-outside-border pb-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-outside-muted">Índice de Preparación Organizacional</span>
+              <h3 class="font-display font-bold text-base sm:text-lg text-outside-ink">Radar de Madurez · 5 Dimensiones de Capacidad</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="badge-print inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-outside-lavender/35 text-outside-ink font-semibold border border-outside-lavender">
+                Nivel Actual (%)
+              </span>
+              <span class="badge-print inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-outside-lime text-outside-ink font-bold border border-outside-ink/15">
+                Meta Escala: 100%
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- SVG Radar Chart -->
+            <div class="lg:col-span-6 flex items-center justify-center rounded-2xl bg-outside-canvas border border-outside-border p-4">
+              <svg
+                viewBox="-55 -15 ${size + 110} ${size + 35}"
+                class="w-full max-w-[390px] h-auto overflow-visible"
+                role="img"
+                aria-label="Gráfico de radar de madurez por dimensión de capacidad"
+              >
+                ${ringsSvg}
+                ${axesSvg}
+                <polygon
+                  points="${polygonPoints}"
+                  fill="rgba(191, 178, 234, 0.42)"
+                  stroke="#201C2D"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                />
+                ${nodesSvg}
+              </svg>
+            </div>
+
+            <!-- Dimension Breakdown Bars -->
+            <div class="lg:col-span-6 space-y-3">
+              ${domains
+                .map((d) => {
+                  const score = Math.max(0, Math.min(100, Number(d.readinessScore) || 0));
+                  const barColor =
+                    score >= 80 ? "bg-outside-lime" : score >= 55 ? "bg-outside-lavender" : "bg-outside-ink";
+                  return `
+                    <div class="rounded-2xl bg-outside-canvas border border-outside-border p-3.5 space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-display font-bold text-xs sm:text-sm text-outside-ink leading-snug">${escapeHtml(d.domainName || "")}</span>
+                        <span class="badge-print px-2 py-0.5 rounded-md bg-white border border-outside-border font-display font-extrabold text-xs text-outside-ink">${score}%</span>
+                      </div>
+                      <div class="w-full h-2.5 rounded-full bg-outside-stone overflow-hidden border border-outside-border/60">
+                        <div style="width: ${score}%;" class="h-full ${barColor} rounded-full"></div>
+                      </div>
+                    </div>`;
+                })
+                .join("")}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderLaunchTimelineSection(tl) {
+      if (!tl) return "";
+
+      const periods =
+        Array.isArray(tl.periods) && tl.periods.length > 0
+          ? tl.periods
+          : Array.from({ length: Number(tl.totalPeriods) || 8 }, (_, i) => `S${i + 1}`);
+
+      const tracks = Array.isArray(tl)
+        ? tl.map((m, idx) => ({
+            stageName: m.phaseTag ? `${m.phaseTag} · ${m.title}` : m.title || `Etapa ${idx + 1}`,
+            owner: m.owner || "",
+            startPeriod: idx + 1,
+            endPeriod: idx + 1,
+            barTone: idx % 3 === 0 ? "lavender" : idx % 3 === 1 ? "lime" : "ink",
+            milestones: [m.deliverable, m.timing ? `Hito: ${m.timing}` : ""].filter(Boolean)
+          }))
+        : Array.isArray(tl.tracks)
+        ? tl.tracks
+        : [];
+
+      if (tracks.length === 0) return "";
+
+      const colCount = periods.length;
+      const barToneClasses = {
+        lavender: "bg-outside-lavender text-outside-ink border-outside-ink/20",
+        lime: "bg-outside-lime text-outside-ink border-outside-ink/20",
+        ink: "bg-outside-ink text-outside-lime border-outside-ink"
+      };
+
+      const headerColsHtml = periods
+        .map(
+          (p) =>
+            `<div class="text-center text-[11px] font-display font-bold text-outside-muted py-2 border-l border-outside-border/70">${escapeHtml(p)}</div>`
+        )
+        .join("");
+
+      const rowsHtml = tracks
+        .map((tr, rowIdx) => {
+          const start = Math.max(1, Math.min(colCount, Number(tr.startPeriod) || 1));
+          const end = Math.max(start, Math.min(colCount, Number(tr.endPeriod) || start));
+          const span = end - start + 1;
+          const toneClass = barToneClasses[tr.barTone] || barToneClasses.lavender;
+          const periodRangeLabel =
+            start === end ? periods[start - 1] : `${periods[start - 1]} – ${periods[end - 1]}`;
+
+          const gridCellsBg = periods
+            .map(() => `<div class="border-l border-outside-border/50 h-full"></div>`)
+            .join("");
+
+          return `
+            <div class="print-break-inside-avoid grid grid-cols-1 lg:grid-cols-12 border-t border-outside-border items-center hover:bg-outside-stone/40 transition">
+              <!-- Track Label -->
+              <div class="lg:col-span-4 p-3.5 sm:p-4 space-y-1">
+                <div class="font-display font-bold text-xs sm:text-sm text-outside-ink leading-snug">
+                  ${escapeHtml(tr.stageName || "")}
+                </div>
+                ${
+                  tr.owner
+                    ? `<div class="text-[11px] text-outside-muted">Responsable: <strong class="text-outside-ink">${escapeHtml(tr.owner)}</strong></div>`
+                    : ""
+                }
+                ${
+                  Array.isArray(tr.milestones) && tr.milestones.length > 0
+                    ? `<ul class="pt-1 space-y-0.5 text-[11px] text-outside-ink/80 list-disc list-inside">
+                        ${tr.milestones.map((ms) => `<li>${escapeHtml(ms)}</li>`).join("")}
+                      </ul>`
+                    : ""
+                }
+              </div>
+
+              <!-- Gantt Grid & Interactive Bar -->
+              <div class="lg:col-span-8 relative px-2 py-3 lg:py-4">
+                <div class="relative w-full h-10 rounded-xl bg-outside-canvas border border-outside-border/80 overflow-hidden">
+                  <div style="grid-template-columns: repeat(${colCount}, minmax(0, 1fr));" class="grid w-full h-full pointer-events-none">
+                    ${gridCellsBg}
+                  </div>
+                  <div
+                    style="grid-template-columns: repeat(${colCount}, minmax(0, 1fr));"
+                    class="absolute inset-0 grid items-center px-1"
+                  >
+                    <button
+                      type="button"
+                      data-gantt-row="${rowIdx}"
+                      style="grid-column: ${start} / span ${span};"
+                      class="gantt-bar-btn badge-print h-7 rounded-lg border px-2.5 text-[11px] font-display font-bold truncate shadow-2xs hover:brightness-95 transition cursor-pointer text-left flex items-center justify-between gap-1 ${toneClass}"
+                      title="Haz clic para ver hitos de ${escapeHtml(tr.stageName || "")}"
+                    >
+                      <span class="truncate">${escapeHtml(periodRangeLabel)}</span>
+                      <span class="opacity-75 text-[10px]">ⓘ</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        })
+        .join("");
+
+      return `
+        <div class="print-break-inside-avoid rounded-3xl bg-white border border-outside-border shadow-editorial overflow-hidden relative">
+          <!-- Header -->
+          <div class="px-5 py-4 bg-outside-stone border-b border-outside-border flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs">
+              <span class="badge-print px-2.5 py-0.5 rounded-full bg-outside-ink text-outside-lime font-bold">
+                Carta Gantt · ${colCount} ${escapeHtml(tl.timeUnitLabel || "Semanas")}
+              </span>
+              <span class="text-outside-muted">Haz clic en cada barra para inspeccionar los hitos clave.</span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span class="badge-print px-2 py-0.5 rounded bg-outside-lavender text-outside-ink font-semibold">Setup / Prep</span>
+              <span class="badge-print px-2 py-0.5 rounded bg-outside-lime text-outside-ink font-semibold">Validación / Gate</span>
+              <span class="badge-print px-2 py-0.5 rounded bg-outside-ink text-outside-lime font-semibold">Operación Vivo</span>
+            </div>
+          </div>
+
+          <!-- Period Columns Header (Desktop) -->
+          <div class="hidden lg:grid lg:grid-cols-12 bg-outside-canvas border-b border-outside-border">
+            <div class="lg:col-span-4 px-4 py-2 text-[11px] font-display font-bold uppercase tracking-wider text-outside-muted">
+              Fase &amp; Entregables
+            </div>
+            <div style="grid-template-columns: repeat(${colCount}, minmax(0, 1fr));" class="lg:col-span-8 grid px-2">
+              ${headerColsHtml}
+            </div>
+          </div>
+
+          <!-- Tracks -->
+          <div>${rowsHtml}</div>
+
+          <!-- Floating Click Popover -->
+          <div
+            id="gantt-bar-tooltip"
+            role="dialog"
+            aria-live="polite"
+            class="fixed z-50 hidden w-72 sm:w-80 rounded-2xl bg-outside-ink text-outside-canvas border border-outside-lavender/40 p-4 shadow-xl text-xs space-y-2"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span id="gantt-tt-period" class="px-2 py-0.5 rounded-full bg-outside-lime text-outside-ink font-display font-extrabold text-[11px]"></span>
+              <button id="gantt-tt-close" type="button" class="text-white/70 hover:text-white px-1.5 py-0.5 rounded cursor-pointer">✕</button>
+            </div>
+            <div id="gantt-tt-title" class="font-display font-bold text-sm text-white leading-snug"></div>
+            <div id="gantt-tt-owner" class="text-[11px] text-outside-lavender"></div>
+            <ul id="gantt-tt-milestones" class="pt-1.5 border-t border-white/15 space-y-1 list-disc list-inside text-white/90"></ul>
+          </div>
+        </div>`;
+    }
+
+    function renderPreDesignedKpiCatalog(catalog) {
+      if (!Array.isArray(catalog) || catalog.length === 0) return "";
+      return `
+        <div class="space-y-4">
+          <div class="rounded-2xl bg-outside-lavender/25 border border-outside-lavender p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="text-outside-ink leading-relaxed">
+              <strong>Puente hacia Etapa 5 (Validación y Aprendizaje):</strong> Estos KPIs pre-diseñados en 5 categorías (<em>Financieros, Comerciales, Gestión, Atención al Cliente y Retención</em>) permiten instrumentar hipótesis y alimentar la <strong>Learning Library</strong>.
+            </div>
+            <span class="badge-print shrink-0 px-3 py-1 rounded-full bg-outside-ink text-outside-lime font-bold">
+              ${catalog.reduce((acc, c) => acc + (c.kpis?.length || 0), 0)} KPIs Pre-Diseñados
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            ${catalog
+              .map(
+                (cat) => `
+                <article class="print-break-inside-avoid rounded-2xl bg-white border border-outside-border p-5 shadow-editorial space-y-3">
+                  <div class="flex items-start justify-between gap-2 border-b border-outside-border/70 pb-3">
+                    <div>
+                      <span class="badge-print inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-outside-ink text-outside-lime">
+                        ${escapeHtml(cat.category)}
+                      </span>
+                      <p class="text-xs text-outside-muted mt-1.5">${escapeHtml(cat.description || "")}</p>
+                    </div>
+                  </div>
+                  <div class="space-y-2.5">
+                    ${(cat.kpis || [])
+                      .map(
+                        (kpi) => `
+                        <div class="rounded-xl bg-outside-stone/75 border border-outside-border/60 p-3 flex items-start justify-between gap-3">
+                          <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                              <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-white border border-outside-border text-outside-ink">${escapeHtml(kpi.id)}</span>
+                              <span class="font-display font-bold text-xs sm:text-sm text-outside-ink">${escapeHtml(kpi.name)}</span>
+                            </div>
+                            <p class="text-[11px] text-outside-muted leading-snug"><strong>Fórmula:</strong> ${escapeHtml(kpi.formula)}</p>
+                            ${
+                              kpi.stage5Candidate
+                                ? `<span class="badge-print inline-block mt-1 px-2 py-0.5 rounded bg-outside-lime/75 text-outside-ink text-[10px] font-bold">Candidato Biblioteca Etapa 5</span>`
+                                : ""
+                            }
+                          </div>
+                          <button
+                            type="button"
+                            data-add-kpi-cat="${escapeHtml(cat.category)}"
+                            data-add-kpi-name="${escapeHtml(kpi.name)}"
+                            data-add-kpi-formula="${escapeHtml(kpi.formula)}"
+                            class="add-kpi-to-tree-btn no-print shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-outside-ink text-outside-canvas hover:bg-outside-lavender hover:text-outside-ink transition cursor-pointer"
+                            title="Agregar este KPI a la Arquitectura de KPIs del proyecto"
+                          >
+                            + Incluir
+                          </button>
+                        </div>`
+                      )
+                      .join("")}
+                  </div>
+                </article>`
+              )
+              .join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderFullPage() {
+      const spec = DELIVERABLE_CATALOG[selectedDeliverableId];
+      const stage = OUTSIDE_STAGES.find((s) => s.id === selectedStageId);
+      const meta = currentJsonData.metadata || {};
+
+      if (printMetaRight) {
+        printMetaRight.innerHTML = `
+          <div class="font-semibold text-outside-ink">${escapeHtml(meta.title || spec.title)}</div>
+          <div>${escapeHtml(stage.code)} · ${escapeHtml(meta.date || "")}</div>
+        `;
+      }
+
+      // Build sections from all keys except metadata and deliverableType
+      const contentEntries = Object.entries(currentJsonData).filter(
+        ([key]) => key !== "metadata" && key !== "deliverableType"
+      );
+
+      const sectionsHtml = contentEntries
+        .map(([key, value]) => {
+          if (key === "positioningMap") {
+            return renderPositioningMapBlock(value);
+          }
+
+          if (key === "preDesignedKpiLibrary") {
+            return `
+              <section class="space-y-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-widest text-outside-muted">${escapeHtml(stage.code)} · ${escapeHtml(spec.title)}</span>
+                  <h2 class="font-display font-bold text-xl sm:text-2xl text-outside-ink mt-0.5">${escapeHtml(formatKeyLabel(key))}</h2>
+                </div>
+                ${renderPreDesignedKpiCatalog(value)}
+              </section>`;
+          }
+
+          if (key === "launchTimeline") {
+            return `
+              <section class="space-y-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-widest text-outside-muted">${escapeHtml(stage.code)} · ${escapeHtml(spec.title)}</span>
+                  <h2 class="font-display font-bold text-xl sm:text-2xl text-outside-ink mt-0.5">${escapeHtml(formatKeyLabel(key))}</h2>
+                </div>
+                ${renderLaunchTimelineSection(value)}
+              </section>`;
+          }
+
+          if (key === "capabilityDomains") {
+            return `
+              <section class="space-y-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-widest text-outside-muted">${escapeHtml(stage.code)} · ${escapeHtml(spec.title)}</span>
+                  <h2 class="font-display font-bold text-xl sm:text-2xl text-outside-ink mt-0.5">${escapeHtml(formatKeyLabel(key))}</h2>
+                </div>
+                ${renderValueObject(value)}
+                ${renderCapabilityRadialMap(value)}
+              </section>`;
+          }
+
+          return `
+            <section class="space-y-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-outside-muted">${escapeHtml(stage.code)} · ${escapeHtml(spec.title)}</span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-outside-ink mt-0.5">${escapeHtml(formatKeyLabel(key))}</h2>
+              </div>
+              ${renderValueObject(value)}
+            </section>`;
+        })
+        .join("");
+
+      documentRoot.innerHTML = `
+        <!-- EXECUTIVE HERO -->
+        <section class="hero-card outside-grid-bg rounded-3xl bg-outside-ink text-outside-canvas p-6 sm:p-10 shadow-editorial border border-outside-ink print-break-inside-avoid">
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wide bg-white/10 text-outside-canvas border border-white/15">
+              ${escapeHtml(meta.frameworkStage || `${stage.code.toUpperCase()} · ${stage.name.toUpperCase()}`)}
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-outside-lavender/20 text-outside-lavender border border-outside-lavender/30">
+              ${escapeHtml(meta.deliverable || `${spec.title} ${spec.version}`)}
+            </span>
+            ${
+              meta.horizon
+                ? `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-outside-lime/20 text-outside-lime border border-outside-lime/40">${escapeHtml(meta.horizon)}</span>`
+                : ""
+            }
+          </div>
+
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl leading-[1.14] text-white max-w-4xl">
+            ${escapeHtml(meta.title || spec.title)}
+          </h1>
+          ${
+            meta.subtitle
+              ? `<p class="mt-3 text-sm sm:text-base text-white/80 leading-relaxed max-w-3xl">${escapeHtml(meta.subtitle)}</p>`
+              : ""
+          }
+
+          <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-white/75">
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-1.5">
+              ${meta.client ? `<div><span class="text-outside-lavender font-semibold">Cliente:</span> ${escapeHtml(meta.client)}</div>` : ""}
+              ${meta.date ? `<div><span class="text-outside-lavender font-semibold">Fecha:</span> ${escapeHtml(meta.date)}</div>` : ""}
+              <div><span class="text-outside-lavender font-semibold">Firma:</span> ${escapeHtml(meta.owner || "OUTSIDE CO.")}</div>
+            </div>
+            <div class="text-outside-lime font-semibold">
+              ${escapeHtml(spec.guidingPrinciple)}
+            </div>
+          </div>
+        </section>
+
+        <!-- DYNAMIC DELIVERABLE SECTIONS -->
+        ${sectionsHtml}
+      `;
+
+      // Quality Gate & Red Flags Audit Card
+      qualityGateSection.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-outside-border pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-outside-muted">Control de Calidad Framework Outside V2.2</span>
+            <h3 class="font-display font-bold text-lg text-outside-ink mt-0.5">Criterios de Calidad, Red Flags &amp; Validación de Salida</h3>
+          </div>
+          <span class="badge-print self-start md:self-auto px-3 py-1 rounded-full bg-outside-ink text-outside-lime text-xs font-bold">
+            ${escapeHtml(spec.outputNext)}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm">
+          <div class="rounded-2xl bg-white border border-outside-border p-4 space-y-2">
+            <div class="font-display font-bold text-outside-ink">Criterios de Calidad del Entregable</div>
+            <ul class="space-y-1.5 list-disc list-inside text-outside-ink/85">
+              ${spec.qualityCriteria.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-outside-alabaster border border-outside-ink/15 p-4 space-y-2">
+            <div class="font-display font-bold text-outside-ink">Red Flags a Auditar Antes de Cerrar</div>
+            <ul class="space-y-1.5 list-disc list-inside text-outside-ink/85">
+              ${spec.redFlags.map((rf) => `<li>${escapeHtml(rf)}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      `;
+
+      // Bind interactive "+ Incluir" buttons on Pre-Designed KPI Catalog
+      document.querySelectorAll(".add-kpi-to-tree-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const kpiCategory = btn.getAttribute("data-add-kpi-cat");
+          const kpiName = btn.getAttribute("data-add-kpi-name");
+          const definition = btn.getAttribute("data-add-kpi-formula");
+          if (!Array.isArray(currentJsonData.kpiTree)) {
+            currentJsonData.kpiTree = [];
+          }
+          const exists = currentJsonData.kpiTree.some((k) => k.kpiName === kpiName);
+          if (exists) {
+            showToast("Este KPI ya está incluido en la Arquitectura de KPIs del proyecto.");
+            return;
+          }
+          currentJsonData.kpiTree.push({
+            kpiName,
+            kpiCategory,
+            causalRole: "Comportamiento / Resultado",
+            definition,
+            baseline: "Por definir en piloto",
+            target: "Definir umbral Etapa 5"
+          });
+          syncDrawerInputs();
+          renderFullPage();
+          showToast(`KPI "${kpiName}" agregado al Measurement Model.`);
+        });
+      });
+
+      // Bind interactive click tooltip on uniform Gantt bars
+      const ganttTooltip = document.getElementById("gantt-bar-tooltip");
+      const ganttTtClose = document.getElementById("gantt-tt-close");
+      if (ganttTooltip && currentJsonData.launchTimeline) {
+        const tl = currentJsonData.launchTimeline;
+        const periods =
+          Array.isArray(tl.periods) && tl.periods.length > 0
+            ? tl.periods
+            : Array.from({ length: Number(tl.totalPeriods) || 8 }, (_, i) => `S${i + 1}`);
+        const tracks = Array.isArray(tl)
+          ? tl.map((m, idx) => ({
+              stageName: m.phaseTag ? `${m.phaseTag} · ${m.title}` : m.title || `Etapa ${idx + 1}`,
+              owner: m.owner || "",
+              startPeriod: idx + 1,
+              endPeriod: idx + 1,
+              milestones: [m.deliverable, m.timing ? `Hito: ${m.timing}` : ""].filter(Boolean)
+            }))
+          : Array.isArray(tl.tracks)
+          ? tl.tracks
+          : [];
+
+        document.querySelectorAll(".gantt-bar-btn").forEach((barBtn) => {
+          barBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const rowIdx = Number(barBtn.getAttribute("data-gantt-row"));
+            const tr = tracks[rowIdx];
+            if (!tr) return;
+
+            const start = Math.max(1, Math.min(periods.length, Number(tr.startPeriod) || 1));
+            const end = Math.max(start, Math.min(periods.length, Number(tr.endPeriod) || start));
+            const periodText = start === end ? periods[start - 1] : `${periods[start - 1]} – ${periods[end - 1]}`;
+
+            document.getElementById("gantt-tt-period").textContent = periodText;
+            document.getElementById("gantt-tt-title").textContent = tr.stageName || "";
+            const ownerEl = document.getElementById("gantt-tt-owner");
+            ownerEl.textContent = tr.owner ? `Responsable: ${tr.owner}` : "";
+            ownerEl.classList.toggle("hidden", !tr.owner);
+
+            const msList = Array.isArray(tr.milestones) && tr.milestones.length > 0
+              ? tr.milestones
+              : ["Sin hitos adicionales registrados."];
+            document.getElementById("gantt-tt-milestones").innerHTML = msList
+              .map((ms) => `<li>${escapeHtml(ms)}</li>`)
+              .join("");
+
+            ganttTooltip.classList.remove("hidden");
+
+            const rect = barBtn.getBoundingClientRect();
+            const ttRect = ganttTooltip.getBoundingClientRect();
+            let left = rect.left + rect.width / 2 - ttRect.width / 2;
+            left = Math.max(16, Math.min(window.innerWidth - ttRect.width - 16, left));
+
+            let top = rect.bottom + 10;
+            if (top + ttRect.height > window.innerHeight - 16) {
+              top = Math.max(16, rect.top - ttRect.height - 10);
+            }
+
+            ganttTooltip.style.left = `${left}px`;
+            ganttTooltip.style.top = `${top}px`;
+          });
+        });
+
+        if (ganttTtClose) {
+          ganttTtClose.addEventListener("click", (e) => {
+            e.stopPropagation();
+            ganttTooltip.classList.add("hidden");
+          });
+        }
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const tt = document.getElementById("gantt-bar-tooltip");
+      if (tt && !tt.classList.contains("hidden") && !tt.contains(e.target)) {
+        tt.classList.add("hidden");
+      }
+    });
+
+    // Stage & Deliverable Dropdown Listeners
+    stageSelect.addEventListener("change", () => {
+      selectedStageId = stageSelect.value;
+      const stageDeliverables = getDeliverablesForStage(selectedStageId);
+      if (stageDeliverables.length > 0) {
+        selectDeliverable(stageDeliverables[0].id);
+      }
+    });
+
+    deliverableSelect.addEventListener("change", () => {
+      selectDeliverable(deliverableSelect.value);
+    });
+
+    // Print / Export PDF Button
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+
+    // Drawer Open / Close & Tabs
+    function openDrawer() {
+      jsonErrorAlert.classList.add("hidden");
+      syncDrawerInputs();
+      builderBackdrop.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        builderDrawer.classList.remove("translate-x-full");
+      });
+    }
+
+    function closeDrawer() {
+      builderDrawer.classList.add("translate-x-full");
+      setTimeout(() => {
+        builderBackdrop.classList.add("hidden");
+      }, 280);
+    }
+
+    function switchDrawerTab(tabKey) {
+      activeTab = tabKey;
+      const panels = {
+        context: document.getElementById("tab-panel-context"),
+        json: document.getElementById("tab-panel-json"),
+        spec: document.getElementById("tab-panel-spec")
+      };
+      Object.entries(panels).forEach(([key, el]) => {
+        if (!el) return;
+        el.classList.toggle("hidden", key !== tabKey);
+      });
+
+      document.querySelectorAll(".drawer-tab-btn").forEach((btn) => {
+        const isTarget = btn.getAttribute("data-tab") === tabKey;
+        btn.className = isTarget
+          ? "drawer-tab-btn px-3 py-1.5 rounded-lg font-bold bg-outside-lime text-outside-ink cursor-pointer"
+          : "drawer-tab-btn px-3 py-1.5 rounded-lg font-semibold bg-white/10 text-white hover:bg-white/15 cursor-pointer";
+      });
+    }
+
+    openBuilderBtn.addEventListener("click", openDrawer);
+    closeBuilderBtn.addEventListener("click", closeDrawer);
+    builderBackdrop.addEventListener("click", closeDrawer);
+
+    document.querySelectorAll(".drawer-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchDrawerTab(btn.getAttribute("data-tab"));
+      });
+    });
+
+    // Context Presets & Sync Controls
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-preset");
+        if (CLIENT_CONTEXT_PRESETS[key]) {
+          clientContext = JSON.parse(JSON.stringify(CLIENT_CONTEXT_PRESETS[key]));
+          syncDrawerInputs();
+          showToast(`Preset "${clientContext.client}" cargado.`);
+        }
+      });
+    });
+
+    [ctxClient, ctxIndustry, ctxHorizon, ctxSponsor, ctxChallenge, ctxEnvironment].forEach((inputEl) => {
+      inputEl.addEventListener("input", () => {
+        clientContext = {
+          client: ctxClient.value,
+          industry: ctxIndustry.value,
+          horizon: ctxHorizon.value,
+          sponsor: ctxSponsor.value,
+          challenge: ctxChallenge.value,
+          environment: ctxEnvironment.value
+        };
+        updateAiPromptPreview();
+      });
+    });
+
+    document.getElementById("sync-context-btn").addEventListener("click", () => {
+      clientContext = {
+        client: ctxClient.value,
+        industry: ctxIndustry.value,
+        horizon: ctxHorizon.value,
+        sponsor: ctxSponsor.value,
+        challenge: ctxChallenge.value,
+        environment: ctxEnvironment.value
+      };
+      applyClientContextToCurrentJson(true);
+    });
+
+    document.getElementById("copy-ai-prompt-btn").addEventListener("click", () => {
+      const tempArea = document.createElement("textarea");
+      tempArea.value = aiPromptPreview.textContent;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Prompt + Schema JSON copiado al portapapeles.");
+      } catch (e) {
+        showToast("Copia manualmente el prompt desde la vista previa.");
+      }
+      document.body.removeChild(tempArea);
+    });
+
+    document.getElementById("format-json-btn").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(jsonEditorBox.value);
+        jsonEditorBox.value = JSON.stringify(parsed, null, 2);
+        jsonErrorAlert.classList.add("hidden");
+        showToast("JSON formateado.");
+      } catch (err) {
+        jsonErrorAlert.textContent = `No se puede formatear: ${err.message}`;
+        jsonErrorAlert.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("copy-json-btn").addEventListener("click", () => {
+      jsonEditorBox.select();
+      try {
+        document.execCommand("copy");
+        showToast("JSON copiado al portapapeles.");
+      } catch (e) {
+        showToast("Copia manualmente el contenido.");
+      }
+    });
+
+    document.getElementById("download-json-btn").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(jsonEditorBox.value);
+        const blob = new Blob([JSON.stringify(parsed, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${selectedDeliverableId}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Descargado ${selectedDeliverableId}.json`);
+      } catch (err) {
+        jsonErrorAlert.textContent = `Corrige el JSON antes de descargar: ${err.message}`;
+        jsonErrorAlert.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("reset-deliverable-btn").addEventListener("click", () => {
+      selectDeliverable(selectedDeliverableId);
+      showToast("Entregable restablecido a su estructura base.");
+    });
+
+    document.getElementById("apply-json-btn").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(jsonEditorBox.value);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          throw new Error("El JSON raíz debe ser un objeto válido.");
+        }
+        currentJsonData = parsed;
+        jsonErrorAlert.classList.add("hidden");
+        renderFullPage();
+        closeDrawer();
+        showToast("Documento renderizado correctamente.");
+      } catch (err) {
+        switchDrawerTab("json");
+        jsonErrorAlert.textContent = `Error de sintaxis JSON: ${err.message}`;
+        jsonErrorAlert.classList.remove("hidden");
+      }
+    });
+
+    // Boot
+    window.addEventListener("DOMContentLoaded", () => {
+      populateSelectors();
+      syncDrawerInputs();
+      renderFullPage();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Outside Co. — Generador de Entregables",
+  "description": "Sistema modular para estructurar, generar con IA y exportar los entregables del Framework Outside V2.2 (Etapas 1 a 5).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
