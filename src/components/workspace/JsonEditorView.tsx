@@ -1,12 +1,15 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
-import { Check, Copy, Download, RotateCcw, Upload, Wand2 } from 'lucide-react';
+import { Check, Copy, Download, FolderInput, Package, RotateCcw, Upload, Wand2 } from 'lucide-react';
 import type { DeliverablePayload, DeliverableSpec, OutsideStage } from '../../types/outside';
+import { isMasterProjectJson } from '../../utils/masterJson';
 
 interface JsonEditorViewProps {
   spec: DeliverableSpec;
   stage: OutsideStage;
   currentData: DeliverablePayload;
   onApplyJson: (next: DeliverablePayload) => void;
+  onImportMasterJson: (masterObj: Record<string, unknown>) => void;
+  onExportMasterJson: () => void;
   onReset: () => void;
   onNotify: (message: string) => void;
 }
@@ -16,6 +19,8 @@ export function JsonEditorView({
   stage,
   currentData,
   onApplyJson,
+  onImportMasterJson,
+  onExportMasterJson,
   onReset,
   onNotify,
 }: JsonEditorViewProps) {
@@ -69,6 +74,19 @@ export function JsonEditorView({
     }
   };
 
+  const processParsedJson = (parsed: unknown) => {
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw new Error('El JSON raíz debe ser un objeto válido.');
+    }
+
+    if (isMasterProjectJson(parsed)) {
+      onImportMasterJson(parsed as Record<string, unknown>);
+      return;
+    }
+
+    onApplyJson(parsed as DeliverablePayload);
+  };
+
   const handleImportFile = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -77,13 +95,8 @@ export function JsonEditorView({
       const text = String(reader.result || '');
       try {
         const parsed = JSON.parse(text);
-        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-          throw new Error('El JSON raíz debe ser un objeto válido.');
-        }
-        setDraft(JSON.stringify(parsed, null, 2));
         setError(null);
-        onApplyJson(parsed as DeliverablePayload);
-        onNotify(`Archivo "${file.name}" cargado y renderizado.`);
+        processParsedJson(parsed);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Archivo JSON inválido.');
       }
@@ -95,11 +108,8 @@ export function JsonEditorView({
   const handleApply = () => {
     try {
       const parsed = JSON.parse(draft);
-      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-        throw new Error('El JSON raíz debe ser un objeto válido.');
-      }
       setError(null);
-      onApplyJson(parsed as DeliverablePayload);
+      processParsedJson(parsed);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Error de sintaxis JSON.');
     }
@@ -116,12 +126,27 @@ export function JsonEditorView({
             Editor JSON en Vivo
           </h1>
           <p className="text-sm text-outside-muted mt-1">
-            Edita, pega, importa o descarga el payload JSON del entregable actual y renderízalo en el
-            documento.
+            Pega o importa un entregable individual o un <strong>JSON Maestro</strong> completo: el
+            sistema detecta automáticamente si trae múltiples etapas y las carga en su lugar.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-outside-lime text-outside-ink border border-outside-ink/20 hover:bg-outside-lime/80 cursor-pointer">
+            <FolderInput className="w-3.5 h-3.5" />
+            <span>Importar JSON / Maestro</span>
+            <input type="file" accept=".json,application/json" onChange={handleImportFile} className="sr-only" />
+          </label>
+
+          <button
+            type="button"
+            onClick={onExportMasterJson}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-outside-ink text-outside-canvas hover:bg-outside-ink/90 cursor-pointer"
+          >
+            <Package className="w-3.5 h-3.5 text-outside-lime" />
+            <span>Exportar Maestro</span>
+          </button>
+
           <button
             type="button"
             onClick={handleFormat}
@@ -139,12 +164,6 @@ export function JsonEditorView({
             {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? 'Copiado' : 'Copiar'}</span>
           </button>
-
-          <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white border border-outside-border text-outside-ink hover:bg-outside-stone cursor-pointer">
-            <Upload className="w-3.5 h-3.5" />
-            <span>Importar .json</span>
-            <input type="file" accept=".json,application/json" onChange={handleImportFile} className="sr-only" />
-          </label>
 
           <button
             type="button"
@@ -188,9 +207,10 @@ export function JsonEditorView({
           <button
             type="button"
             onClick={handleApply}
-            className="px-4 py-2 rounded-lg text-xs font-bold bg-outside-lime text-outside-ink hover:bg-outside-lavender transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-outside-lime text-outside-ink hover:bg-outside-lavender transition-colors cursor-pointer"
           >
-            Renderizar Documento
+            <Upload className="w-3.5 h-3.5" />
+            <span>Renderizar Documento / Cargar Maestro</span>
           </button>
         </div>
       </div>

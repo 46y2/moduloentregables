@@ -15,6 +15,12 @@ import type {
   StageId,
   WorkspaceView,
 } from './types/outside';
+import {
+  buildMasterProjectJson,
+  createClientSkeletonPayload,
+  extractFromMasterJson,
+  isSameClientName,
+} from './utils/masterJson';
 
 const STORAGE_CONTEXT_KEY = 'outside_crm_client_context_v1';
 const STORAGE_DRAFTS_KEY = 'outside_crm_deliverable_drafts_v1';
@@ -72,7 +78,7 @@ export default function App() {
     }
     toastTimerRef.current = window.setTimeout(() => {
       setToastMessage(null);
-    }, 3200);
+    }, 3600);
   }, []);
 
   useEffect(() => {
@@ -99,16 +105,24 @@ export default function App() {
   const currentData = useMemo<DeliverablePayload>(() => {
     const draft = draftsByDeliverable[spec.id];
     if (draft) return draft;
-    const base = clonePayload(spec.defaultPayload);
-    if (clientContext.client) {
-      base.metadata = {
-        ...base.metadata,
-        client: clientContext.client,
-        horizon: clientContext.horizon || base.metadata?.horizon,
-      };
+
+    const isMetroContext =
+      clientContext.id === 'metromuv' || isSameClientName(clientContext.client, 'MetroMUV');
+
+    if (isMetroContext) {
+      const base = clonePayload(spec.defaultPayload);
+      if (clientContext.client) {
+        base.metadata = {
+          ...base.metadata,
+          client: clientContext.client,
+          horizon: clientContext.horizon || base.metadata?.horizon,
+        };
+      }
+      return base;
     }
-    return base;
-  }, [draftsByDeliverable, spec, clientContext.client, clientContext.horizon]);
+
+    return createClientSkeletonPayload(spec, clientContext, draftsByDeliverable);
+  }, [draftsByDeliverable, spec, clientContext]);
 
   const customizedIds = useMemo(
     () => new Set(Object.keys(draftsByDeliverable)),
@@ -134,7 +148,13 @@ export default function App() {
       delete next[spec.id];
       return next;
     });
-    showToast(`Entregable "${spec.title}" restablecido al ejemplo base.`);
+    const isMetroContext =
+      clientContext.id === 'metromuv' || isSameClientName(clientContext.client, 'MetroMUV');
+    showToast(
+      isMetroContext
+        ? `Entregable "${spec.title}" restablecido al ejemplo base.`
+        : `Entregable "${spec.title}" restablecido a plantilla limpia de ${clientContext.client || 'cliente'}.`
+    );
   };
 
   const handleSyncContextToDocument = () => {
@@ -230,6 +250,65 @@ export default function App() {
     showToast('Documento actualizado y renderizado correctamente.');
   };
 
+  const handleImportMasterJson = (masterObj: Record<string, unknown>) => {
+    const result = extractFromMasterJson(masterObj);
+    if (result.loadedCount === 0) {
+      showToast('No se encontraron entregables válidos con deliverableType en el JSON Maestro.');
+      return;
+    }
+
+    const isSameClient = isSameClientName(result.clientContext.client, clientContext.client);
+
+    if (result.clientContext.client) {
+      setClientContext((prev) => ({
+        id: isSameClient ? prev.id : `master-${Date.now()}`,
+        client: result.clientContext.client || prev.client,
+        industry: result.clientContext.industry ?? (isSameClient ? prev.industry : ''),
+        horizon: result.clientContext.horizon ?? (isSameClient ? prev.horizon : ''),
+        sponsor: result.clientContext.sponsor ?? (isSameClient ? prev.sponsor : ''),
+        challenge: result.clientContext.challenge ?? (isSameClient ? prev.challenge : ''),
+        environment: result.clientContext.environment ?? (isSameClient ? prev.environment : ''),
+      }));
+    }
+
+    setDraftsByDeliverable((prev) =>
+      isSameClient ? { ...prev, ...result.deliverables } : { ...result.deliverables }
+    );
+
+    const firstId = result.deliverables['ficha-mandato']
+      ? 'ficha-mandato'
+      : Object.keys(result.deliverables)[0];
+    if (firstId) {
+      setSelectedDeliverableId(firstId);
+    }
+
+    setActiveView('document');
+    showToast(
+      `JSON Maestro cargado: ${result.loadedCount} entregables listos para ${
+        result.clientContext.client || 'el proyecto'
+      }.`
+    );
+  };
+
+  const handleExportMasterJson = () => {
+    const bundle = buildMasterProjectJson(clientContext, draftsByDeliverable);
+    const slug = (clientContext.client || 'proyecto-outside')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 40);
+    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${slug || 'outside'}-master.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('JSON Maestro exportado correctamente.');
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-outside-canvas text-outside-ink selection:bg-outside-lavender/45 selection:text-outside-ink">
       {/* Print-Only Header */}
@@ -304,9 +383,16 @@ export default function App() {
               clientContext={clientContext}
               isGenerating={isGenerating}
               generationError={generationError}
-              onChangeContext={setClientContext}
+              onChangeContext={(next) => {
+                if (next.id !== clientContext.id) {
+                  setDraftsByDeliverable({});
+                }
+                setClientContext(next);
+              }}
               onSyncContextToDocument={handleSyncContextToDocument}
               onGenerateWithAi={handleGenerateWithAi}
+              onImportMasterJson={handleImportMasterJson}
+              onExportMasterJson={handleExportMasterJson}
               onNotify={showToast}
             />
           )}
@@ -317,6 +403,8 @@ export default function App() {
               stage={stage}
               currentData={currentData}
               onApplyJson={handleApplyJson}
+              onImportMasterJson={handleImportMasterJson}
+              onExportMasterJson={handleExportMasterJson}
               onReset={handleResetDeliverable}
               onNotify={showToast}
             />

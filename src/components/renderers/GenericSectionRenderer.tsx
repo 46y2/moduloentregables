@@ -1,4 +1,4 @@
-import { formatKeyLabel } from '../../data/labels';
+import { formatKeyLabel, SECTION_DESCRIPTIONS } from '../../data/labels';
 
 const TITLE_KEYS = [
   'name',
@@ -43,7 +43,13 @@ function RenderValue({ value }: { value: unknown }) {
   }
 
   if (Array.isArray(value)) {
-    if (value.length === 0) return null;
+    if (value.length === 0) {
+      return (
+        <div className="rounded-xl bg-outside-stone/60 border border-dashed border-outside-border px-4 py-3 text-xs text-outside-muted">
+          Pendiente de poblar. Puedes completarlo desde Contexto CRM (Generar con IA) o en el Editor JSON.
+        </div>
+      );
+    }
 
     if (typeof value[0] === 'string' || typeof value[0] === 'number') {
       return (
@@ -63,6 +69,7 @@ function RenderValue({ value }: { value: unknown }) {
             unknown
           >;
           const entries = Object.entries(obj);
+          const idEntry = entries.find(([k]) => k === 'id');
           const titleEntry = entries.find(([k]) => TITLE_KEYS.includes(k)) || entries[0];
           const metaEntry = entries.find(([k]) => SECONDARY_META_KEYS.includes(k));
 
@@ -72,9 +79,16 @@ function RenderValue({ value }: { value: unknown }) {
               className="print-break-inside-avoid rounded-xl bg-white border border-outside-border p-4 sm:p-5 space-y-3"
             >
               <div className="space-y-1 pb-2.5 border-b border-outside-border/70">
-                {metaEntry && (
-                  <div className="text-[11px] font-semibold text-outside-muted">
-                    {String(metaEntry[1])}
+                {(idEntry || metaEntry) && (
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="font-semibold text-outside-muted">
+                      {metaEntry ? String(metaEntry[1]) : ''}
+                    </span>
+                    {idEntry && (
+                      <span className="font-mono tabular-nums font-bold text-outside-muted">
+                        {String(idEntry[1])}
+                      </span>
+                    )}
                   </div>
                 )}
                 <h4 className="font-display font-bold text-sm sm:text-base text-outside-ink leading-snug">
@@ -84,7 +98,12 @@ function RenderValue({ value }: { value: unknown }) {
 
               <div className="space-y-2.5">
                 {entries
-                  .filter(([k]) => k !== titleEntry?.[0] && k !== metaEntry?.[0])
+                  .filter(
+                    ([k]) =>
+                      k !== titleEntry?.[0] &&
+                      k !== metaEntry?.[0] &&
+                      k !== idEntry?.[0]
+                  )
                   .map(([k, v]) => {
                     if (Array.isArray(v)) {
                       if (v.length > 0 && typeof v[0] === 'object') {
@@ -102,7 +121,9 @@ function RenderValue({ value }: { value: unknown }) {
                           <span className="font-semibold text-outside-ink">
                             {formatKeyLabel(k)}:{' '}
                           </span>
-                          <span className="text-outside-ink/85">{v.map(String).join(' · ')}</span>
+                          <span className="text-outside-ink/85">
+                            {v.length > 0 ? v.map(String).join(' · ') : 'Pendiente'}
+                          </span>
                         </div>
                       );
                     }
@@ -140,18 +161,13 @@ function RenderValue({ value }: { value: unknown }) {
     if (entries.length === 0) return null;
 
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="rounded-2xl bg-white border border-outside-border divide-y divide-outside-border overflow-hidden">
         {entries.map(([k, v]) => {
           const isComplex = Array.isArray(v) || (typeof v === 'object' && v !== null);
           return (
-            <div
-              key={k}
-              className={`print-break-inside-avoid rounded-xl bg-white border border-outside-border p-4 sm:p-5 space-y-2 ${
-                isComplex ? 'md:col-span-2' : ''
-              }`}
-            >
+            <div key={k} className="p-4 sm:p-5 space-y-2">
               <div className="text-xs font-semibold text-outside-muted">{formatKeyLabel(k)}</div>
-              <RenderValue value={v} />
+              {isComplex ? <RenderValue value={v} /> : <RenderValue value={v} />}
             </div>
           );
         })}
@@ -160,6 +176,31 @@ function RenderValue({ value }: { value: unknown }) {
   }
 
   return null;
+}
+
+interface SectionHeaderProps {
+  sectionKey: string;
+  stageCode: string;
+  deliverableTitle: string;
+}
+
+export function SectionHeader({ sectionKey, stageCode, deliverableTitle }: SectionHeaderProps) {
+  const description = SECTION_DESCRIPTIONS[sectionKey];
+  return (
+    <div className="space-y-1">
+      <span className="text-xs font-semibold text-outside-muted">
+        {stageCode} · {deliverableTitle}
+      </span>
+      <h2 className="font-display font-bold text-xl sm:text-2xl text-outside-ink">
+        {formatKeyLabel(sectionKey)}
+      </h2>
+      {description && (
+        <p className="text-xs sm:text-sm text-outside-muted max-w-3xl leading-relaxed">
+          {description}
+        </p>
+      )}
+    </div>
+  );
 }
 
 interface GenericSectionRendererProps {
@@ -177,14 +218,11 @@ export function GenericSectionRenderer({
 }: GenericSectionRendererProps) {
   return (
     <section className="space-y-4">
-      <div>
-        <span className="text-xs font-semibold text-outside-muted">
-          {stageCode} · {deliverableTitle}
-        </span>
-        <h2 className="font-display font-bold text-xl sm:text-2xl text-outside-ink mt-0.5">
-          {formatKeyLabel(sectionKey)}
-        </h2>
-      </div>
+      <SectionHeader
+        sectionKey={sectionKey}
+        stageCode={stageCode}
+        deliverableTitle={deliverableTitle}
+      />
       <RenderValue value={value} />
     </section>
   );

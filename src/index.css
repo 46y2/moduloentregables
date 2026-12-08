@@ -59,13 +59,20 @@
 @media print {
   @page {
     size: A4 portrait;
-    margin: 14mm 14mm 16mm 14mm;
+    margin: 12mm 12mm 14mm 12mm;
   }
 
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html,
   body {
     background: #FFFFFF !important;
     color: #201C2D !important;
-    font-size: 10pt;
+    font-size: 9.5pt;
+    overflow-x: visible !important;
   }
 
   .no-print {
@@ -77,6 +84,7 @@
   }
 
   main {
+    width: 100% !important;
     max-width: 100% !important;
     padding: 0 !important;
     margin: 0 !important;
@@ -90,8 +98,6 @@
   .hero-card {
     background: #201C2D !important;
     color: #FAF9F5 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
   }
 
   .badge-print {

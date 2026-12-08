@@ -12,7 +12,13 @@ export function KpiCatalogGrid({
   existingKpiNames,
   onIncludeKpi,
 }: KpiCatalogGridProps) {
-  if (!Array.isArray(catalog) || catalog.length === 0) return null;
+  if (!Array.isArray(catalog) || catalog.length === 0) {
+    return (
+      <div className="rounded-xl bg-outside-stone/60 border border-dashed border-outside-border px-4 py-3 text-xs text-outside-muted">
+        Pendiente de poblar catálogo de KPIs candidatos para Etapa 5.
+      </div>
+    );
+  }
 
   const totalKpis = catalog.reduce((acc, c) => acc + (c.kpis?.length || 0), 0);
 

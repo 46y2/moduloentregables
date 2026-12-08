@@ -1,0 +1,420 @@
+{
+  "deliverableType": "master-project-iplacex",
+  "metadata": {
+    "title": "JSON Maestro: Sistema de Beneficios Estudiantiles IPLACEX (Iniciativa I09)",
+    "subtitle": "Base estructurada por etapas y entregables del Framework Outside V2.2 para el PDEI 2027–2030.",
+    "frameworkStage": "ETAPAS 1 A 5 · FRAMEWORK OUTSIDE V2.2",
+    "deliverable": "IPLACEX Master JSON v1.0 (Work in Progress)",
+    "client": "IPLACEX (IP Latinoamericano de Comercio Exterior)",
+    "horizon": "120 días desde 01-12-2026 · Piloto 1.er semestre 2027 · PDEI 2027–2030",
+    "date": "Diciembre 2026",
+    "owner": "OUTSIDE CO. · Non-linear thinkers"
+  },
+  "stage_1_mandate": {
+    "deliverableType": "ficha-mandato",
+    "metadata": {
+      "title": "Ficha del Mandato: Sistema de Beneficios IPLACEX",
+      "frameworkStage": "ETAPA 1 · COMPRENSIÓN DEL MANDATO",
+      "deliverable": "Ficha del Mandato v1.0",
+      "client": "IPLACEX",
+      "horizon": "PDEI 2027–2030 · Piloto 1.er semestre 2027",
+      "date": "Diciembre 2026",
+      "owner": "OUTSIDE CO. · Non-linear thinkers"
+    },
+    "initialRequest": {
+      "clientVerbatimRequest": "Identificar, evaluar y priorizar un portafolio de beneficios internos, externos y financieros que tenga valor real para estudiantes de IPLACEX (mayoritariamente adultos trabajadores a distancia), fortalezca su vínculo y sentido de pertenencia, y aporte a futuro a la permanencia y rematrícula.",
+      "triggerContext": "PDEI 2027–2030, Objetivo Estratégico 2 (Vínculo permanente), Estrategia 2.2 (Sentido de pertenencia), Iniciativa I09 (Sistema de beneficios), sobre una base de más de 58.000 estudiantes mayoritariamente adultos que trabajan y estudian a distancia.",
+      "preconceivedSolutionAlert": "Evitar tratar el catálogo de beneficios como fin en sí mismo o partir discutiendo plataformas antes de definir qué valoran los estudiantes por segmento y etapa de trayectoria."
+    },
+    "expectedOutcome": {
+      "currentSituation": "Base estudiantil masiva a distancia con sentido de pertenencia que no puede depender de la presencia física y con beneficios internos existentes no siempre conocidos o articulados.",
+      "desiredSituation": "Portafolio priorizado y operable a escala de beneficios externos, internos y financieros internos con modelo de acceso, costos estimados, indicadores y diseño de piloto para el 1.er semestre de 2027.",
+      "problemGapSynthesis": "Construir vínculo permanente y sentido de pertenencia a lo largo de la trayectoria de adultos trabajadores a distancia mediante beneficios pertinentes, sostenibles y bien gobernados.",
+      "decisionToEnable": "Definir líneas de beneficios priorizadas, reglas de acceso (matrícula al día, rematrícula, hitos, App Mi Iplacex), estimación de costos y diseño del piloto."
+    },
+    "successDefinition": {
+      "successStatement": "Disponer de un portafolio priorizado y operable de beneficios alineado con la trayectoria del estudiante adulto trabajador y listo para pilotear en el 1.er semestre de 2027, aportando a futuro al horizonte PDEI 2027–2030.",
+      "keyIndicators": [
+        "Portafolio evaluado según valor percibido, costo, factibilidad, alcance a distancia y asociación con la marca IPLACEX",
+        "Modelo de acceso y entrega definido (matrícula al día, rematrícula, hitos y App Mi Iplacex)",
+        "Costos estimados y validación económica de beneficios financieros internos con Vicerrectoría Económica",
+        "Diseño de piloto para el 1.er semestre de 2027 y métricas de seguimiento definidas",
+        "Horizonte PDEI de referencia: retención 1.er año base 74,3% (meta 2030: 76%), permanencia 6to bimestre base 62%, NPS base 58 (meta 2030: >=60)"
+      ],
+      "timeHorizon": "Convenio de 120 días desde el 1 de diciembre de 2026; piloto objetivo 1.er semestre de 2027.",
+      "knownConstraints": "Alcance acotado a beneficios (no diagnostica deserción ni rediseña acompañamiento académico); beneficios financieros internos sujetos a validación de Vicerrectoría Económica."
+    },
+    "sponsorMap": {
+      "executiveSponsor": "Prorrectoría / Dirección IPLACEX (borrador PDEI en aprobación de Directorio)",
+      "operationalOwner": "Contraparte interna por definir · Prestador: Christian Díaz",
+      "keyStakeholders": "Vicerrectoría Económica, áreas de estudiantes/trayectoria, App Mi Iplacex y aliados externos."
+    },
+    "assumptionsAndRisks": {
+      "assumptions": [
+        {
+          "id": "SUP-01",
+          "statement": "En adultos trabajadores a distancia, el sentido de pertenencia exige apoyos intencionales a lo largo de toda la trayectoria más allá de lo académico.",
+          "validationPath": "Focus groups y encuestas con estudiantes (resultados agregados y anónimos)"
+        },
+        {
+          "id": "SUP-02",
+          "statement": "Combinar beneficios externos, internos (incluidos subutilizados) y financieros internos acotados entrega mayor valor y sostenibilidad.",
+          "validationPath": "Priorización de criterios y validación con Vicerrectoría Económica"
+        }
+      ],
+      "alignmentRisks": [
+        {
+          "id": "RSK-01",
+          "description": "Confundir métricas operativas del piloto con indicadores de largo plazo del PDEI 2027–2030.",
+          "severity": "Alta",
+          "mitigation": "Separar indicadores de activación/uso del piloto del horizonte PDEI."
+        },
+        {
+          "id": "RSK-02",
+          "description": "Incluir beneficios financieros internos sin validación económica previa.",
+          "severity": "Alta",
+          "mitigation": "Someter becas, rebajas de arancel y apoyos financieros a revisión de Vicerrectoría Económica."
+        }
+      ]
+    }
+  },
+  "stage_2_value_discovery": {
+    "deliverableType": "value-discovery",
+    "metadata": {
+      "title": "Value Discovery Report: Ecosistema de Beneficios IPLACEX",
+      "frameworkStage": "ETAPA 2 · DESCUBRIMIENTO DE VALOR",
+      "deliverable": "Value Discovery Report v1.0 (Borrador Inicial)",
+      "client": "IPLACEX",
+      "horizon": "Trayectoria del estudiante adulto trabajador a distancia",
+      "date": "Diciembre 2026",
+      "owner": "OUTSIDE CO. · Non-linear thinkers"
+    },
+    "discoveryAnchor": {
+      "linkedExpectedOutcome": "Identificar qué valoran los estudiantes por segmento y etapa de trayectoria para construir un portafolio pertinente que fortalezca vínculo y pertenencia.",
+      "valueThesisSummary": "El valor reside en responder a necesidades reales de compatibilidad laboral, continuidad, formación complementaria, reconocimiento y apoyo económico/familiar a distancia, aprovechando también beneficios internos ya existentes pero poco visibles."
+    },
+    "valueSources": [
+      {
+        "id": "FV-01",
+        "name": "Comunidad estudiantil adulta trabajadora a distancia",
+        "category": "Audiencia / Trayectoria",
+        "evidence": "Más de 58.000 estudiantes con recorridos por ingreso, formación, proceso final y titulación.",
+        "captureLevel": "Potencial alto por validar en focus group y encuesta"
+      },
+      {
+        "id": "FV-02",
+        "name": "Capacidades y beneficios internos IPLACEX",
+        "category": "Institucional / Interno",
+        "evidence": "Formación complementaria, certificaciones, reconocimiento de logros, acceso preferente y egresados, incluyendo beneficios existentes poco conocidos.",
+        "captureLevel": "Subutilizado / por inventariar"
+      },
+      {
+        "id": "FV-03",
+        "name": "Red de alianzas externas y apoyos financieros internos",
+        "category": "Ecosistema / Financiero",
+        "evidence": "Convenios en salud, conectividad, transporte, comercio, cultura y empleabilidad, junto con becas o mantención de rebaja de arancel.",
+        "captureLevel": "En evaluación"
+      }
+    ],
+    "assetsAndCapabilities": {
+      "assets": [
+        {
+          "name": "App Mi Iplacex y canales digitales de relación",
+          "type": "Canal",
+          "status": "En desarrollo / por articular",
+          "potential": "Punto natural de acceso y entrega de beneficios a distancia."
+        },
+        {
+          "name": "Beneficios internos vigentes no difundidos",
+          "type": "Programa / Interno",
+          "status": "Subutilizado",
+          "potential": "Genera valor rápido sin depender exclusivamente de terceros."
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "Gestión académica y financiera ligada a matrícula, rematrícula e hitos",
+          "status": "Por alinear",
+          "contribution": "Permite condicionar o activar beneficios según reglas claras y verificables."
+        }
+      ]
+    },
+    "behavioralMap": {
+      "valueDrivingBehaviors": [
+        {
+          "behavior": "Mantener matrícula al día, rematricularse y avanzar en hitos de trayectoria",
+          "segment": "Estudiantes adultos trabajadores",
+          "signal": "Cumplimiento de hitos académicos y de continuidad."
+        }
+      ],
+      "valueLimitingBehaviors": [
+        {
+          "behavior": "No conocer o no utilizar beneficios internos o convenios disponibles",
+          "segment": "Estudiantes a distancia",
+          "signal": "Baja visibilidad o fricción en acceso/canje."
+        }
+      ]
+    },
+    "knowledgeGaps": [
+      {
+        "id": "GAP-01",
+        "gap": "Preferencias y valoración de beneficios por segmento y etapa de trayectoria.",
+        "validationPath": "Focus groups y encuestas (resultados agregados y anónimos)"
+      },
+      {
+        "id": "GAP-02",
+        "gap": "Inventario completo de beneficios internos actuales y viabilidad de apoyos financieros internos.",
+        "validationPath": "Levantamiento interno y validación con Vicerrectoría Económica"
+      }
+    ],
+    "valueOpportunities": [
+      {
+        "id": "OPP-01",
+        "title": "Articular beneficios por etapa de trayectoria y necesidad del adulto trabajador",
+        "valueType": "Valor No Visible",
+        "targetBehavior": "Mayor pertinencia, uso y sentido de pertenencia a distancia.",
+        "description": "Alinear beneficios internos, externos y financieros con los momentos de la trayectoria."
+      },
+      {
+        "id": "OPP-02",
+        "title": "Activar y visibilizar beneficios internos existentes y accesos por hitos",
+        "valueType": "Valor Subutilizado",
+        "targetBehavior": "Mayor adopción de apoyos institucionales y vínculo continuo.",
+        "description": "Ordenar lo ya disponible, cerrar brechas de difusión y vincularlo a matrícula, rematrícula, hitos y App Mi Iplacex."
+      }
+    ]
+  },
+  "stage_3_prioritization": {
+    "deliverableType": "strategic-prioritization",
+    "metadata": {
+      "title": "Strategic Prioritization Report: Portafolio de Beneficios IPLACEX",
+      "frameworkStage": "ETAPA 3 · PRIORIZACIÓN ESTRATÉGICA",
+      "deliverable": "Strategic Prioritization Report v1.0 (Pendiente de carga de datos)",
+      "client": "IPLACEX",
+      "horizon": "Piloto 1.er semestre 2027 · PDEI 2027–2030",
+      "date": "Diciembre 2026",
+      "owner": "OUTSIDE CO. · Non-linear thinkers"
+    },
+    "prioritizationAnchor": {
+      "mandateObjective": "Priorizar un portafolio operable de beneficios internos, externos y financieros internos.",
+      "decisionToMake": "Seleccionar las líneas de trabajo y beneficios prioritarios para el diseño detallado y el piloto del 1.er semestre de 2027.",
+      "executiveSummary": "Pendiente de completar con la evaluación formal según valor percibido, costo, factibilidad, alcance a distancia y asociación con la marca IPLACEX una vez levantada la evidencia con estudiantes."
+    },
+    "opportunityEvaluations": [],
+    "scenarios": [],
+    "recommendationAndRisks": {
+      "recommendedPath": "Definir tras contraste de evidencia con estudiantes y validación económica/operativa.",
+      "nextImmediateStep": "Ejecutar estudio comparativo inicial, inventario interno y levantamiento con estudiantes.",
+      "risks": []
+    }
+  },
+  "stage_4_solution_design": {
+    "solutionThesis": {
+      "deliverableType": "solution-thesis",
+      "metadata": {
+        "title": "Solution Thesis & Mecanismo: Sistema de Beneficios IPLACEX",
+        "frameworkStage": "ETAPA 4 · DISEÑO DE SOLUCIONES · PASOS 1 Y 2",
+        "deliverable": "Solution Thesis & Mecanismo v1.0 (Borrador Inicial)",
+        "client": "IPLACEX",
+        "horizon": "Piloto 1.er semestre 2027",
+        "date": "Diciembre 2026",
+        "owner": "OUTSIDE CO. · Non-linear thinkers"
+      },
+      "whatWeDesign": "Un portafolio priorizado y operable de beneficios (externos, internos y financieros internos) con reglas claras de acceso y entrega para fortalecer el vínculo permanente y el sentido de pertenencia en IPLACEX.",
+      "problemSolved": "Responde a la necesidad de construir pertenencia a distancia en adultos trabajadores y ofrecer apoyos concretos y sostenibles a lo largo de su trayectoria.",
+      "valueCaptured": {
+        "usuario": "Beneficios relevantes a su realidad laboral, familiar, formativa o económica, accesibles a distancia.",
+        "negocio": "Mayor vínculo y sentido de pertenencia, base para apoyar permanencia y rematrícula a futuro.",
+        "aliados": "Vinculación con una base estudiantil amplia y relevante."
+      },
+      "targetBehavior": "Descubrir, activar y utilizar beneficios pertinentes en momentos clave de la trayectoria.",
+      "expectedOutcome": "Piloto operativo en el 1.er semestre de 2027 y aporte a futuro a las metas del PDEI 2027–2030."
+    },
+    "benchmarkReport": {
+      "deliverableType": "benchmark-report",
+      "metadata": {
+        "title": "Benchmark Report: Beneficios en Educación y Clientes Masivos",
+        "frameworkStage": "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 0A",
+        "deliverable": "Benchmark Report v1.0 (Pendiente de carga de casos)",
+        "client": "IPLACEX",
+        "horizon": "1.er semestre 2027",
+        "date": "Diciembre 2026",
+        "owner": "OUTSIDE CO. · Non-linear thinkers"
+      },
+      "benchmarkQuestion": "¿Qué mecanismos y beneficios utilizan instituciones de educación presenciales y a distancia y otras industrias con clientes masivos, y qué aprendizajes aplican a IPLACEX?",
+      "guidingPrinciple": "El benchmark existe para aprender y adaptar al contexto de adultos trabajadores a distancia, no para copiar.",
+      "caseProfiles": [],
+      "antiPatterns": [],
+      "designInputs": []
+    },
+    "patternLibrary": {
+      "deliverableType": "pattern-library",
+      "metadata": {
+        "title": "Pattern Library: Beneficios y Vinculación a Distancia",
+        "frameworkStage": "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 0B",
+        "deliverable": "Pattern Library v1.0 (Pendiente de poblar)",
+        "client": "IPLACEX",
+        "horizon": "1.er semestre 2027",
+        "date": "Diciembre 2026",
+        "owner": "OUTSIDE CO. · Non-linear thinkers"
+      },
+      "patterns": []
+    },
+    "designPrinciples": {
+      "deliverableType": "design-principles",
+      "metadata": {
+        "title": "Design Principles: Sistema de Beneficios IPLACEX",
+        "frameworkStage": "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 0C",
+        "deliverable": "Design Principles v1.0 (Pendiente de poblar)",
+        "client": "IPLACEX",
+        "horizon": "1.er semestre 2027",
+        "date": "Diciembre 2026",
+        "owner": "OUTSIDE CO. · Non-linear thinkers"
+      },
+      "principles": []
+    },
+    "arquitecturaValor": {
+      "deliverableType": "arquitectura-valor",
+      "metadata": {
+        "title": "Arquitectura de Valor: Beneficios IPLACEX",
+        "frameworkStage": "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 3",
+        "deliverable": "Arquitectura de Valor v1.0 (Pendiente de poblar)",
+        "client": "IPLACEX",
+        "horizon": "1.er semestre 2027",
+        "date": "Diciembre 2026",
+        "owner": "OUTSIDE CO. · Non-linear thinkers"
+      },
+      "actors": [],
+      "valueFlows": []
+    },
+    "experienceBlueprint": {
+      "deliverableType": "experience-blueprint",
+      "metadata": {
+        "title": "Experience Blueprint: Acceso y Uso de Beneficios IPLACEX",
+        "frameworkStage": "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 4",
+        "deliverable": "Experience Blueprint v1.0 (Pendiente de poblar)",
+        "client": "IPLACEX",
+        "horizon": "1.er semestre 2027",
+        "date": "Diciembre 2026",
+        "owner": "OUTSIDE CO. · Non-linear thinkers"
+      },
+      "journeyStages": [],
+      "criticalMoments": []
+    },
+    "capabilityMap": {
+      "deliverableType": "capability-map",
+      "metadata": {
+        "title": "Capability Map: Habilitadores del Sistema de Beneficios IPLACEX",
+        "frameworkStage": "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 5",
+        "deliverable": "Capability Map v1.0 (Pendiente de poblar)",
+        "client": "IPLACEX",
+        "horizon": "1.er semestre 2027",
+        "date": "Diciembre 2026",
+        "owner": "OUTSIDE CO. · Non-linear thinkers"
+      },
+      "capabilityDomains": []
+    },
+    "measurementModel": {
+      "deliverableType": "measurement-model",
+      "metadata": {
+        "title": "Measurement Model: Sistema de Beneficios IPLACEX",
+        "frameworkStage": "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 6",
+        "deliverable": "Measurement Model v1.0 (Pendiente de poblar)",
+        "client": "IPLACEX",
+        "horizon": "Piloto 1.er semestre 2027",
+        "date": "Diciembre 2026",
+        "owner": "OUTSIDE CO. · Non-linear thinkers"
+      },
+      "hypothesesRegister": [],
+      "kpiTree": [],
+      "preDesignedKpiLibrary": []
+    },
+    "artefactosTangibles": {
+      "deliverableType": "artefactos-tangibles",
+      "metadata": {
+        "title": "Artefactos Tangibles: Sistema de Beneficios IPLACEX",
+        "frameworkStage": "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 7",
+        "deliverable": "Artefactos Tangibles v1.0 (Pendiente de poblar)",
+        "client": "IPLACEX",
+        "horizon": "Piloto 1.er semestre 2027",
+        "date": "Diciembre 2026",
+        "owner": "OUTSIDE CO. · Non-linear thinkers"
+      },
+      "artifacts": []
+    },
+    "pilotPlan": {
+      "deliverableType": "pilot-plan",
+      "metadata": {
+        "title": "Pilot Plan: Piloto Sistema de Beneficios IPLACEX (1.er Semestre 2027)",
+        "frameworkStage": "ETAPA 4 · DISEÑO DE SOLUCIONES · PASO 8",
+        "deliverable": "Pilot Plan v1.0 (Pendiente de poblar)",
+        "client": "IPLACEX",
+        "horizon": "1.er semestre 2027",
+        "date": "Diciembre 2026",
+        "owner": "OUTSIDE CO. · Non-linear thinkers"
+      },
+      "pilotOverview": {
+        "pilotObjective": "Diseñar y preparar un piloto para el primer semestre de 2027 con reglas de acceso, costos, indicadores y trazabilidad.",
+        "controlledScope": "Por definir según priorización y focus group.",
+        "leanExecutionLogic": "Por definir.",
+        "durationAndPhases": []
+      },
+      "launchTimeline": {
+        "timeUnitLabel": "Etapas",
+        "totalPeriods": 0,
+        "periods": [],
+        "tracks": []
+      },
+      "decisionMatrix": {
+        "operationalGuardrails": "Por definir.",
+        "exitScenarios": []
+      }
+    }
+  },
+  "stage_5_validation": {
+    "validationLearningReport": {
+      "deliverableType": "validation-learning-report",
+      "metadata": {
+        "title": "Validation & Learning Report: Piloto IPLACEX",
+        "frameworkStage": "ETAPA 5 · VALIDACIÓN Y APRENDIZAJE",
+        "deliverable": "Validation & Learning Report v1.0 (Pendiente de ejecución)",
+        "client": "IPLACEX",
+        "horizon": "Posterior al piloto del 1.er semestre 2027",
+        "date": "Diciembre 2026",
+        "owner": "OUTSIDE CO. · Non-linear thinkers"
+      },
+      "validationOverview": {
+        "pilotContext": "Pendiente de ejecución del piloto del 1.er semestre de 2027.",
+        "overallVerdict": "Pendiente",
+        "executiveSynthesis": "Se completará con la evidencia observada del piloto."
+      },
+      "hypothesesResults": [],
+      "learnings": {
+        "whatWorked": [],
+        "whatDidNotWork": [],
+        "reusablePatternsForLibrary": []
+      },
+      "recommendationAndNextSteps": {
+        "decision": "Pendiente (Escalar / Ajustar / Pausar / Abandonar)",
+        "nextStepsRoadmap": []
+      }
+    },
+    "learningLibrary": {
+      "deliverableType": "learning-library",
+      "metadata": {
+        "title": "Learning Library: Aprendizajes IPLACEX",
+        "frameworkStage": "ETAPA 5 · VALIDACIÓN Y APRENDIZAJE · KNOWLEDGE ASSET",
+        "deliverable": "Learning Library v1.0 (Pendiente de poblar)",
+        "client": "IPLACEX",
+        "horizon": "PDEI 2027–2030",
+        "date": "Diciembre 2026",
+        "owner": "OUTSIDE CO. · Non-linear thinkers"
+      },
+      "libraryThesis": {
+        "coreRule": "Consolidar aprendizajes respaldados por evidencia de uso, pertinencia y sostenibilidad.",
+        "promotedToPatternLibraryCount": 0
+      },
+      "learningCategories": []
+    }
+  }
+}

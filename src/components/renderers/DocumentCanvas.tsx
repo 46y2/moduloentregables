@@ -8,13 +8,22 @@ import type {
   PositioningMapData,
   PreDesignedKpiCategory,
 } from '../../types/outside';
-import { formatKeyLabel } from '../../data/labels';
 import { DocumentHero } from './DocumentHero';
 import { PositioningMap } from './PositioningMap';
 import { CapabilityRadar } from './CapabilityRadar';
 import { LaunchTimelineGantt } from './LaunchTimelineGantt';
 import { KpiCatalogGrid } from './KpiCatalogGrid';
-import { GenericSectionRenderer } from './GenericSectionRenderer';
+import { GenericSectionRenderer, SectionHeader } from './GenericSectionRenderer';
+import {
+  ActorsExchangeGrid,
+  BehavioralContrast,
+  CapabilityMatrixCards,
+  CaseProfilesCards,
+  JourneyStagesFlow,
+  KpiTreeCards,
+  OpportunityCards,
+  ScenariosComparison,
+} from './SpecializedSections';
 import { QualityGateAudit } from './QualityGateAudit';
 
 interface DocumentCanvasProps {
@@ -74,14 +83,11 @@ export function DocumentCanvas({
         if (key === 'preDesignedKpiLibrary' && Array.isArray(value)) {
           return (
             <section key={key} className="space-y-4">
-              <div>
-                <span className="text-xs font-semibold text-outside-muted">
-                  {stage.code} · {spec.title}
-                </span>
-                <h2 className="font-display font-bold text-xl sm:text-2xl text-outside-ink mt-0.5">
-                  {formatKeyLabel(key)}
-                </h2>
-              </div>
+              <SectionHeader
+                sectionKey={key}
+                stageCode={stage.code}
+                deliverableTitle={spec.title}
+              />
               <KpiCatalogGrid
                 catalog={value as PreDesignedKpiCategory[]}
                 existingKpiNames={existingKpiNames}
@@ -94,30 +100,119 @@ export function DocumentCanvas({
         if (key === 'launchTimeline' && value) {
           return (
             <section key={key} className="space-y-4">
-              <div>
-                <span className="text-xs font-semibold text-outside-muted">
-                  {stage.code} · {spec.title}
-                </span>
-                <h2 className="font-display font-bold text-xl sm:text-2xl text-outside-ink mt-0.5">
-                  {formatKeyLabel(key)}
-                </h2>
-              </div>
+              <SectionHeader
+                sectionKey={key}
+                stageCode={stage.code}
+                deliverableTitle={spec.title}
+              />
               <LaunchTimelineGantt data={value as LaunchTimelineData | LegacyMilestone[]} />
             </section>
           );
         }
 
         if (key === 'capabilityDomains' && Array.isArray(value)) {
+          const domains = value as CapabilityDomain[];
           return (
-            <div key={key} className="space-y-6">
-              <GenericSectionRenderer
+            <section key={key} className="space-y-6">
+              <SectionHeader
                 sectionKey={key}
                 stageCode={stage.code}
                 deliverableTitle={spec.title}
-                value={value}
               />
-              <CapabilityRadar domains={value as CapabilityDomain[]} />
-            </div>
+              <CapabilityRadar domains={domains} />
+              <CapabilityMatrixCards domains={domains} />
+            </section>
+          );
+        }
+
+        if (key === 'opportunityEvaluations' && Array.isArray(value)) {
+          return (
+            <section key={key} className="space-y-4">
+              <SectionHeader
+                sectionKey={key}
+                stageCode={stage.code}
+                deliverableTitle={spec.title}
+              />
+              <OpportunityCards items={value as Array<Record<string, unknown>>} />
+            </section>
+          );
+        }
+
+        if (key === 'kpiTree' && Array.isArray(value)) {
+          return (
+            <section key={key} className="space-y-4">
+              <SectionHeader
+                sectionKey={key}
+                stageCode={stage.code}
+                deliverableTitle={spec.title}
+              />
+              <KpiTreeCards items={value as Array<Record<string, unknown>>} />
+            </section>
+          );
+        }
+
+        if (key === 'caseProfiles' && Array.isArray(value)) {
+          return (
+            <section key={key} className="space-y-4">
+              <SectionHeader
+                sectionKey={key}
+                stageCode={stage.code}
+                deliverableTitle={spec.title}
+              />
+              <CaseProfilesCards items={value as Array<Record<string, unknown>>} />
+            </section>
+          );
+        }
+
+        if (key === 'scenarios' && Array.isArray(value)) {
+          return (
+            <section key={key} className="space-y-4">
+              <SectionHeader
+                sectionKey={key}
+                stageCode={stage.code}
+                deliverableTitle={spec.title}
+              />
+              <ScenariosComparison items={value as Array<Record<string, unknown>>} />
+            </section>
+          );
+        }
+
+        if (key === 'actors' && Array.isArray(value)) {
+          return (
+            <section key={key} className="space-y-4">
+              <SectionHeader
+                sectionKey={key}
+                stageCode={stage.code}
+                deliverableTitle={spec.title}
+              />
+              <ActorsExchangeGrid items={value as Array<Record<string, unknown>>} />
+            </section>
+          );
+        }
+
+        if (key === 'journeyStages' && Array.isArray(value)) {
+          return (
+            <section key={key} className="space-y-4">
+              <SectionHeader
+                sectionKey={key}
+                stageCode={stage.code}
+                deliverableTitle={spec.title}
+              />
+              <JourneyStagesFlow items={value as Array<Record<string, unknown>>} />
+            </section>
+          );
+        }
+
+        if (key === 'behavioralMap' && value && typeof value === 'object') {
+          return (
+            <section key={key} className="space-y-4">
+              <SectionHeader
+                sectionKey={key}
+                stageCode={stage.code}
+                deliverableTitle={spec.title}
+              />
+              <BehavioralContrast data={value as Record<string, unknown>} />
+            </section>
           );
         }
 

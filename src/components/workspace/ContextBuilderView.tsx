@@ -1,8 +1,9 @@
-import { Check, Copy, Plus, RefreshCw, Sparkles } from 'lucide-react';
-import { useState } from 'react';
+import { Check, Copy, FolderInput, Package, Plus, RefreshCw, Sparkles } from 'lucide-react';
+import { useState, type ChangeEvent } from 'react';
 import { buildAiPrompt } from '../../data/catalog';
 import { CLIENT_CONTEXT_PRESETS, createBlankClientContext } from '../../data/presets';
 import type { ClientContext, DeliverableSpec, OutsideStage } from '../../types/outside';
+import { isMasterProjectJson } from '../../utils/masterJson';
 
 interface ContextBuilderViewProps {
   spec: DeliverableSpec;
@@ -13,6 +14,8 @@ interface ContextBuilderViewProps {
   onChangeContext: (next: ClientContext) => void;
   onSyncContextToDocument: () => void;
   onGenerateWithAi: () => void;
+  onImportMasterJson: (masterObj: Record<string, unknown>) => void;
+  onExportMasterJson: () => void;
   onNotify: (message: string) => void;
 }
 
@@ -25,6 +28,8 @@ export function ContextBuilderView({
   onChangeContext,
   onSyncContextToDocument,
   onGenerateWithAi,
+  onImportMasterJson,
+  onExportMasterJson,
   onNotify,
 }: ContextBuilderViewProps) {
   const [copiedPrompt, setCopiedPrompt] = useState(false);
@@ -49,6 +54,26 @@ export function ContextBuilderView({
     }
   };
 
+  const handleImportMasterFile = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        if (!isMasterProjectJson(parsed)) {
+          onNotify('El archivo no contiene etapas o entregables de JSON Maestro reconocibles.');
+          return;
+        }
+        onImportMasterJson(parsed as Record<string, unknown>);
+      } catch (err) {
+        onNotify(err instanceof Error ? `JSON inválido: ${err.message}` : 'Archivo JSON inválido.');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-outside-border pb-4">
@@ -57,15 +82,33 @@ export function ContextBuilderView({
             Payload CRM · {stage.code} · {spec.title}
           </span>
           <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-outside-ink mt-1">
-            Contexto del Cliente y Generación IA
+            Contexto del Cliente y JSON Maestro
           </h1>
           <p className="text-sm text-outside-muted mt-1">
-            Define los antecedentes del proyecto para generar el entregable automáticamente con Gemini o
-            exportar el prompt estructurado.
+            Importa un JSON Maestro de proyecto, edita el contexto del cliente o genera entregables
+            directamente con Gemini.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-outside-lime text-outside-ink border border-outside-ink/20 hover:bg-outside-lime/80 transition-colors cursor-pointer">
+            <FolderInput className="w-3.5 h-3.5" />
+            <span>Subir JSON Maestro</span>
+            <input
+              type="file"
+              accept=".json,application/json"
+              onChange={handleImportMasterFile}
+              className="sr-only"
+            />
+          </label>
+          <button
+            type="button"
+            onClick={onExportMasterJson}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-outside-ink text-outside-canvas hover:bg-outside-ink/90 transition-colors cursor-pointer"
+          >
+            <Package className="w-3.5 h-3.5 text-outside-lime" />
+            <span>Descargar Maestro</span>
+          </button>
           <button
             type="button"
             onClick={() => {
@@ -121,7 +164,7 @@ export function ContextBuilderView({
               type="text"
               value={clientContext.client}
               onChange={(e) => handleField('client', e.target.value)}
-              placeholder="Ej. MetroMUV (Metro Emisora de Medios de Pago S.A.)"
+              placeholder="Ej. IPLACEX (IP Latinoamericano de Comercio Exterior)"
               className="w-full rounded-lg bg-outside-canvas border border-outside-border px-3 py-2.5 text-sm text-outside-ink focus:outline-none focus:border-outside-ink"
             />
           </div>
@@ -135,7 +178,7 @@ export function ContextBuilderView({
               type="text"
               value={clientContext.industry}
               onChange={(e) => handleField('industry', e.target.value)}
-              placeholder="Ej. Medios de Pago Prepago & Movilidad Urbana"
+              placeholder="Ej. Educación Superior Técnico-Profesional a Distancia"
               className="w-full rounded-lg bg-outside-canvas border border-outside-border px-3 py-2.5 text-sm text-outside-ink focus:outline-none focus:border-outside-ink"
             />
           </div>
@@ -149,7 +192,7 @@ export function ContextBuilderView({
               type="text"
               value={clientContext.horizon}
               onChange={(e) => handleField('horizon', e.target.value)}
-              placeholder="Ej. Q1–Q2 (Piloto 8 semanas)"
+              placeholder="Ej. Piloto 1.er semestre 2027 · PDEI 2027–2030"
               className="w-full rounded-lg bg-outside-canvas border border-outside-border px-3 py-2.5 text-sm text-outside-ink focus:outline-none focus:border-outside-ink"
             />
           </div>
@@ -163,7 +206,7 @@ export function ContextBuilderView({
               type="text"
               value={clientContext.sponsor}
               onChange={(e) => handleField('sponsor', e.target.value)}
-              placeholder="Ej. Gerencia Comercial & Producto"
+              placeholder="Ej. Prorrectoría / Dirección"
               className="w-full rounded-lg bg-outside-canvas border border-outside-border px-3 py-2.5 text-sm text-outside-ink focus:outline-none focus:border-outside-ink"
             />
           </div>

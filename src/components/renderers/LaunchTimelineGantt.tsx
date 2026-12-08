@@ -38,7 +38,13 @@ export function LaunchTimelineGantt({ data }: LaunchTimelineGanttProps) {
     ? data.tracks
     : [];
 
-  if (tracks.length === 0) return null;
+  if (tracks.length === 0) {
+    return (
+      <div className="rounded-xl bg-outside-stone/60 border border-dashed border-outside-border px-4 py-3 text-xs text-outside-muted">
+        Pendiente de poblar hitos y períodos en la Carta Gantt del piloto.
+      </div>
+    );
+  }
 
   const colCount = periods.length;
   const timeUnitLabel = (!isLegacyArray && data.timeUnitLabel) || 'Semanas';
@@ -131,7 +137,7 @@ export function LaunchTimelineGantt({ data }: LaunchTimelineGanttProps) {
               </div>
 
               <div className="lg:col-span-8 relative px-3 py-3 lg:py-4">
-                <div className="relative w-full h-10 rounded-lg bg-outside-canvas border border-outside-border/80 overflow-hidden">
+                <div className="relative w-full h-11 rounded-lg bg-outside-canvas border border-outside-border/80 overflow-hidden">
                   <div
                     style={{ gridTemplateColumns: `repeat(${colCount}, minmax(0, 1fr))` }}
                     className="grid w-full h-full pointer-events-none"
@@ -153,10 +159,11 @@ export function LaunchTimelineGantt({ data }: LaunchTimelineGanttProps) {
                         })
                       }
                       style={{ gridColumn: `${start} / span ${span}` }}
-                      className={`badge-print h-7 rounded-md border px-2.5 text-[11px] font-mono tabular-nums font-bold truncate hover:brightness-95 transition cursor-pointer text-left flex items-center justify-between gap-1 ${toneClass}`}
+                      className={`badge-print h-8 rounded-md border px-2.5 text-[11px] font-mono tabular-nums font-bold truncate hover:brightness-95 transition cursor-pointer text-left flex items-center justify-between gap-2 ${toneClass}`}
                       title={`Ver hitos de ${tr.stageName}`}
                     >
                       <span className="truncate">{periodRangeLabel}</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-current opacity-65 shrink-0" />
                     </button>
                   </div>
                 </div>

@@ -1,4 +1,4 @@
-import { RotateCcw, Sparkles, Code2 } from 'lucide-react';
+import { Code2, RotateCcw, Sparkles } from 'lucide-react';
 import type { DeliverableMetadata, DeliverableSpec, OutsideStage } from '../../types/outside';
 
 interface DocumentHeroProps {
@@ -118,6 +118,25 @@ export function DocumentHero({
             </div>
           </div>
           <div className="text-outside-lime font-medium max-w-md">{spec.guidingPrinciple}</div>
+        </div>
+      </div>
+
+      {/* Deliverable Executive Introduction (Part of the Delivered Document) */}
+      <div className="print-break-inside-avoid rounded-2xl bg-outside-stone/70 border border-outside-border p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5">
+        <div className="md:col-span-5 space-y-1.5">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-outside-muted">
+            Pregunta clave de este entregable
+          </div>
+          <p className="font-display font-bold text-sm sm:text-base text-outside-ink leading-snug">
+            {spec.questionAnswered}
+          </p>
+        </div>
+
+        <div className="md:col-span-7 md:border-l md:border-outside-border md:pl-6 space-y-1.5">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-outside-muted">
+            Propósito y alcance
+          </div>
+          <p className="text-xs sm:text-sm text-outside-ink/85 leading-relaxed">{spec.purpose}</p>
         </div>
       </div>
     </section>
